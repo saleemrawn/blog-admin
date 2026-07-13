@@ -1,0 +1,54 @@
+import { Link } from "react-router";
+import {
+  Button,
+  Flex,
+  Spinner,
+  Text,
+  Container,
+  Box,
+  Strong,
+  Link as RadixLink,
+} from "@radix-ui/themes";
+import { Separator } from "radix-ui";
+import { useAuthContext, useLogout } from "../features/auth/";
+import { ConfirmDialog } from "./";
+
+const Sidebar = () => {
+  const { logout } = useLogout();
+
+  return (
+    <>
+      <Flex direction={"column"} gap={"4"} px={"6"}>
+        <RadixLink size={"6"} className="NavLink" asChild>
+          <Link to={"/"}>The Blog Admin</Link>
+        </RadixLink>
+
+        <nav>
+          <Flex direction={"column"} gap={"2"}>
+            <RadixLink className="NavLink" asChild>
+              <Link to={"/posts"}>Posts</Link>
+            </RadixLink>
+            <RadixLink className="NavLink" asChild>
+              <Link to={"/users"}>Users</Link>
+            </RadixLink>
+            <RadixLink className="NavLink" asChild>
+              <Link to={"/comments"}>Comments</Link>
+            </RadixLink>
+          </Flex>
+        </nav>
+
+        <Separator.Root className="SeparatorRoot" />
+
+        <ConfirmDialog
+          title={"Logout"}
+          description={"Are you sure you want to logout?"}
+          buttonText={"Logout"}
+          buttonSize={"3"}
+          onClick={logout}
+        />
+      </Flex>
+    </>
+  );
+};
+
+export { Sidebar };
