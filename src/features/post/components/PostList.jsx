@@ -47,7 +47,7 @@ const PostList = ({ posts }) => {
             </Table.Cell>
 
             <Table.Cell justify={"end"} width={"1%"}>
-              <Button variant={"soft"} radius={"full"} asChild>
+              <Button variant={"soft"} color={"gray"} radius={"full"} asChild>
                 <Link to={`/posts/edit/${post.id}`}>Edit</Link>
               </Button>
             </Table.Cell>
