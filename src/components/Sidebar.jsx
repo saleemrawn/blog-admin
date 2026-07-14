@@ -42,8 +42,8 @@ const Sidebar = () => {
         <ConfirmDialog
           title={"Logout"}
           description={"Are you sure you want to logout?"}
-          buttonText={"Logout"}
-          buttonSize={"3"}
+          triggerText={"Logout"}
+          triggerButtonSize={"3"}
           onClick={logout}
         />
       </Flex>
