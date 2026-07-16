@@ -7,4 +7,19 @@ const getUsers = async () => {
   return res.data;
 };
 
-export { getUsers };
+const getUserById = async (userId) => {
+  const res = await api.get(`${basepath}/${userId}`);
+  return res.data;
+};
+
+const updateUser = async ({ userId, firstName, lastName, role }) => {
+  const res = await api.put(`${basepath}/${userId}`, {
+    userId,
+    firstName,
+    lastName,
+    role,
+  });
+  return res.data;
+};
+
+export { getUsers, getUserById, updateUser };

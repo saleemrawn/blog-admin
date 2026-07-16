@@ -1,6 +1,7 @@
 import * as userService from "../services/userService";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
+import toast from "react-hot-toast";
 
 const useGetUsers = () => {
   const [users, setUsers] = useState([]);
@@ -27,4 +28,56 @@ const useGetUsers = () => {
   return { users, isLoading, error };
 };
 
-export { useGetUsers };
+const useGetUser = (userId) => {
+  const [user, setUsers] = useState({});
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const getUser = async () => {
+    setIsLoading(true);
+
+    try {
+      const user = await userService.getUserById(userId);
+      setUsers(user.data);
+    } catch (err) {
+      setError(err.response);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    getUser();
+  }, []);
+
+  return { user, isLoading, error };
+};
+
+const useUpdateUser = () => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const navigate = useNavigate();
+
+  const updateUser = async ({ userId, firstName, lastName, role }) => {
+    setIsLoading(true);
+
+    try {
+      await userService.updateUser({
+        userId,
+        firstName,
+        lastName,
+        role,
+      });
+      navigate("/users");
+      toast.success("User updated successfully");
+    } catch (err) {
+      setError(err.response);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return { updateUser, isLoading, error };
+};
+
+export { useGetUsers, useGetUser, useUpdateUser };
