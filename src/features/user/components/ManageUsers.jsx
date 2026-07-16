@@ -25,15 +25,9 @@ const ManageUsers = () => {
   return (
     <>
       <Box height={"100%"} p={"8"} className="PageBox">
-        <Flex justify={"between"}>
-          <Heading size={"7"} mb={"4"} className="Heading">
-            Manage Users
-          </Heading>
-
-          <Button color={"gray"} radius={"full"} highContrast asChild>
-            <Link to={"/users/create"}>Create User</Link>
-          </Button>
-        </Flex>
+        <Heading size={"7"} mb={"4"} className="Heading">
+          Manage Users
+        </Heading>
 
         <Skeleton loading={isUsersLoading}>
           <UserList users={users} />
