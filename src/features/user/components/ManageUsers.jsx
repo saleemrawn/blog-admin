@@ -24,7 +24,7 @@ const ManageUsers = () => {
 
   return (
     <>
-      <Box height={"100vh"} p={"8"} className="PageBox">
+      <Box height={"100%"} p={"8"} className="PageBox">
         <Flex justify={"between"}>
           <Heading size={"7"} mb={"4"} className="Heading">
             Manage Users
