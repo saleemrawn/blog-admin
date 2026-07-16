@@ -37,11 +37,11 @@ const UserList = ({ users }) => {
             </Table.Cell>
 
             <Table.RowHeaderCell>
-              {format(user.createdAt, "ee/MM/yyyy - HH:ssaaa")}
+              {format(user.createdAt, "dd/MM/yyyy - kk:mmaaa")}
             </Table.RowHeaderCell>
 
             <Table.RowHeaderCell>
-              {format(user.updatedAt, "ee/MM/yyyy - HH:ssaaa")}
+              {format(user.updatedAt, "dd/MM/yyyy - kk:mmaaa")}
             </Table.RowHeaderCell>
 
             <Table.Cell justify={"end"} width={"1%"}>
