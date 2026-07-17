@@ -22,4 +22,9 @@ const updateUser = async ({ userId, firstName, lastName, role }) => {
   return res.data;
 };
 
-export { getUsers, getUserById, updateUser };
+const deleteUser = async (userId) => {
+  const res = await api.delete(`${basepath}/${userId}`);
+  return res.data;
+};
+
+export { getUsers, getUserById, updateUser, deleteUser };

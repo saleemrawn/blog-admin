@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
-import { useGetUser, useUpdateUser } from "../";
+import { useGetUser, useUpdateUser, useDeleteUser } from "../";
+import { ConfirmDialog } from "../../../components";
 import {
   Box,
   Button,
@@ -27,6 +28,12 @@ const UserForm = () => {
     isLoading: isUpdateUserLoading,
     error: updateUserError,
   } = useUpdateUser();
+
+  const {
+    deleteUser,
+    isLoading: isDeleteUserLoading,
+    error: deleteUserError,
+  } = useDeleteUser();
 
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -187,14 +194,14 @@ const UserForm = () => {
                 </Button>
               </Form.Submit>
 
-              <Button
-                variant={"soft"}
-                color={"crimson"}
-                size={"3"}
-                radius={"full"}
-              >
-                Delete
-              </Button>
+              <ConfirmDialog
+                title={"Delete"}
+                description={"Are you sure you want to delete?"}
+                triggerText={"Delete"}
+                isTriggerButton={true}
+                triggerButtonSize={"3"}
+                onClick={() => deleteUser(Number(params.userId))}
+              />
             </Flex>
           </Flex>
         </Form.Root>

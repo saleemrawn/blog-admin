@@ -80,4 +80,26 @@ const useUpdateUser = () => {
   return { updateUser, isLoading, error };
 };
 
-export { useGetUsers, useGetUser, useUpdateUser };
+const useDeleteUser = () => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const navigate = useNavigate();
+
+  const deleteUser = async (userId) => {
+    setIsLoading(true);
+
+    try {
+      await userService.deleteUser(userId);
+      navigate("/users");
+      toast.success("User deleted successfully");
+    } catch (err) {
+      setError(err.response);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return { deleteUser, isLoading, error };
+};
+
+export { useGetUsers, useGetUser, useUpdateUser, useDeleteUser };
