@@ -58,6 +58,10 @@ const UserForm = () => {
     updateUser({ userId: user?.id, firstName, lastName, role });
   };
 
+  const handleDelete = () => {
+    deleteUser(Number(params.userId));
+  };
+
   const handleUndelete = () => {
     undeleteUser(Number(params.userId));
   };
@@ -211,7 +215,7 @@ const UserForm = () => {
                   triggerText={"Delete"}
                   isTriggerButton={true}
                   triggerButtonSize={"3"}
-                  onClick={() => deleteUser(Number(params.userId))}
+                  onClick={handleDelete}
                 />
               ) : (
                 <Button
