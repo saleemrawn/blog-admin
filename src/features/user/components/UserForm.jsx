@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
-import { useGetUser, useUpdateUser, useDeleteUser } from "../";
+import { useGetUser, useUpdateUser, useDeleteUser, useUndeleteUser } from "../";
 import { ConfirmDialog } from "../../../components";
 import {
   Box,
@@ -35,6 +35,12 @@ const UserForm = () => {
     error: deleteUserError,
   } = useDeleteUser();
 
+  const {
+    undeleteUser,
+    isLoading: isUndeleteUserLoading,
+    error: undeleteUserError,
+  } = useUndeleteUser();
+
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [role, setRole] = useState("");
@@ -50,6 +56,10 @@ const UserForm = () => {
 
   const handleSubmit = () => {
     updateUser({ userId: user?.id, firstName, lastName, role });
+  };
+
+  const handleUndelete = () => {
+    undeleteUser(Number(params.userId));
   };
 
   return (
@@ -178,6 +188,7 @@ const UserForm = () => {
 
           <Flex justify={"between"}>
             <Button
+              type={"button"}
               variant={"soft"}
               color={"gray"}
               size={"3"}
@@ -193,15 +204,27 @@ const UserForm = () => {
                   Save
                 </Button>
               </Form.Submit>
-
-              <ConfirmDialog
-                title={"Delete"}
-                description={"Are you sure you want to delete?"}
-                triggerText={"Delete"}
-                isTriggerButton={true}
-                triggerButtonSize={"3"}
-                onClick={() => deleteUser(Number(params.userId))}
-              />
+              {user.deletedAt === null ? (
+                <ConfirmDialog
+                  title={"Delete"}
+                  description={"Are you sure you want to delete?"}
+                  triggerText={"Delete"}
+                  isTriggerButton={true}
+                  triggerButtonSize={"3"}
+                  onClick={() => deleteUser(Number(params.userId))}
+                />
+              ) : (
+                <Button
+                  type={"button"}
+                  variant={"soft"}
+                  color={"gray"}
+                  size={"3"}
+                  radius={"full"}
+                  onClick={handleUndelete}
+                >
+                  Undelete
+                </Button>
+              )}
             </Flex>
           </Flex>
         </Form.Root>

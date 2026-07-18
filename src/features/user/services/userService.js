@@ -27,4 +27,9 @@ const deleteUser = async (userId) => {
   return res.data;
 };
 
-export { getUsers, getUserById, updateUser, deleteUser };
+const undeleteUser = async (userId) => {
+  const res = await api.patch(`${basepath}/${userId}`);
+  return res.data;
+};
+
+export { getUsers, getUserById, updateUser, deleteUser, undeleteUser };
