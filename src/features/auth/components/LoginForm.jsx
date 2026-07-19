@@ -38,7 +38,10 @@ const LoginForm = () => {
           The Blog Admin
         </Heading>
 
-        <Box style={{ backgroundColor: "var(--sage-3)" }} p={"6"}>
+        <Box
+          style={{ backgroundColor: "var(--gray-1)", borderRadius: "2.5rem" }}
+          p={"6"}
+        >
           <Heading as="h2" size={"6"} weight={"medium"} mb={"4"}>
             Login
           </Heading>
@@ -133,7 +136,12 @@ const LoginForm = () => {
               </Flex>
 
               <Form.Submit asChild>
-                <Button size={{ md: "3" }} color="gray" highContrast>
+                <Button
+                  size={{ md: "3" }}
+                  color="gray"
+                  radius={"full"}
+                  highContrast
+                >
                   {isLoading ? <Spinner /> : "Login"}
                 </Button>
               </Form.Submit>
