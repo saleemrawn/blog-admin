@@ -89,6 +89,7 @@ const CommentList = ({ comments, onDelete, onUndelete }) => {
                   triggerText={"Delete"}
                   isTriggerButton={true}
                   triggerButtonSize={"2"}
+                  triggerButtonColour={"crimson"}
                   onClick={() =>
                     onDelete({ postId: comment.post.id, commentId: comment.id })
                   }

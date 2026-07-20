@@ -215,6 +215,7 @@ const UserForm = () => {
                   triggerText={"Delete"}
                   isTriggerButton={true}
                   triggerButtonSize={"3"}
+                  triggerButtonColour={"crimson"}
                   onClick={handleDelete}
                 />
               ) : (
