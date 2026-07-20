@@ -28,6 +28,31 @@ const useGetAllComments = () => {
   return { comments, isLoading, error, refetch: fetchComments };
 };
 
+const useGetCommentsCount = (postId) => {
+  const [count, setCount] = useState(0);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const fetchCommentsCount = async () => {
+    setIsLoading(true);
+
+    try {
+      const count = await commentService.getCommentsCount(postId);
+      setCount(count.data);
+    } catch (err) {
+      setError(err);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchCommentsCount();
+  }, []);
+
+  return { count, isLoading, error, refetch: fetchCommentsCount };
+};
+
 const useDeleteComment = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -70,4 +95,9 @@ const useUndeleteComment = () => {
   return { undeleteComment, isLoading, error };
 };
 
-export { useGetAllComments, useDeleteComment, useUndeleteComment };
+export {
+  useGetAllComments,
+  useGetCommentsCount,
+  useDeleteComment,
+  useUndeleteComment,
+};

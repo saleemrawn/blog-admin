@@ -5,6 +5,11 @@ const getAllComments = async () => {
   return res.data;
 };
 
+const getCommentsCount = async (postId) => {
+  const res = await api.get(`/posts/${postId}/comments/count`);
+  return res.data;
+};
+
 const deleteComment = async ({ postId, commentId }) => {
   const res = await api.delete(`/posts/${postId}/comments/${commentId}`);
   return res.data;
@@ -15,4 +20,4 @@ const undeleteComment = async ({ postId, commentId }) => {
   return res.data;
 };
 
-export { getAllComments, deleteComment, undeleteComment };
+export { getAllComments, getCommentsCount, deleteComment, undeleteComment };
