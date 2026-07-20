@@ -7,6 +7,7 @@ const ConfirmDialog = ({
   triggerText,
   isTriggerButton = false,
   triggerButtonSize,
+  triggerButtonColour = "gray",
   onClick,
 }) => {
   return (
@@ -14,11 +15,10 @@ const ConfirmDialog = ({
       <AlertDialog.Trigger>
         {isTriggerButton ? (
           <Button
-            variant="outline"
+            variant={"soft"}
             size={triggerButtonSize}
-            color={"gray"}
+            color={triggerButtonColour}
             radius={"full"}
-            highContrast
           >
             {triggerText}
           </Button>
