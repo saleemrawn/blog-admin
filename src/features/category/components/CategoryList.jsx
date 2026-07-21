@@ -36,11 +36,11 @@ const CategoryList = ({ categories }) => {
             </Table.Cell>
 
             <Table.RowHeaderCell>
-              {format(category.createdAt, "ee/MM/yyyy - HH:ssaaa")}
+              {format(category.createdAt, "dd/MM/yyyy - kk:mmaaa")}
             </Table.RowHeaderCell>
 
             <Table.RowHeaderCell>
-              {format(category.updatedAt, "ee/MM/yyyy - HH:ssaaa")}
+              {format(category.updatedAt, "dd/MM/yyyy - kk:mmaaa")}
             </Table.RowHeaderCell>
 
             <Table.Cell justify={"end"} width={"1%"}>
