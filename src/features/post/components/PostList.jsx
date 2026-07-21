@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { CommentCount } from "../../comment";
 import { format } from "date-fns";
-import { Button, Table, Badge } from "@radix-ui/themes";
+import { Button, Table, Badge, Flex } from "@radix-ui/themes";
 
 const PostList = ({ posts }) => {
   return (
@@ -10,6 +10,7 @@ const PostList = ({ posts }) => {
         <Table.Row>
           <Table.ColumnHeaderCell>Title</Table.ColumnHeaderCell>
           <Table.ColumnHeaderCell>Status</Table.ColumnHeaderCell>
+          <Table.ColumnHeaderCell>Categories</Table.ColumnHeaderCell>
           <Table.ColumnHeaderCell>Date created</Table.ColumnHeaderCell>
           <Table.ColumnHeaderCell>Last updated at</Table.ColumnHeaderCell>
           <Table.ColumnHeaderCell>Comments</Table.ColumnHeaderCell>
@@ -32,6 +33,16 @@ const PostList = ({ posts }) => {
                   Deleted
                 </Badge>
               )}
+            </Table.Cell>
+
+            <Table.Cell>
+              <Flex direction={"column"} gap={"1"} width={"fit-content"}>
+                {post.categories.map((category) => (
+                  <Badge key={category.id} color={"gray"} radius={"full"}>
+                    {category?.name}
+                  </Badge>
+                ))}
+              </Flex>
             </Table.Cell>
 
             <Table.RowHeaderCell>
