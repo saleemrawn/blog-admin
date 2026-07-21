@@ -1,5 +1,5 @@
 import { Outlet } from "react-router";
-import { Nav, Footer } from "./components";
+import { Footer } from "./components";
 import { Box, Container, Grid } from "@radix-ui/themes";
 import { Toaster } from "react-hot-toast";
 import { Sidebar } from "./components";
