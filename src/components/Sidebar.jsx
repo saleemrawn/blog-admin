@@ -34,6 +34,9 @@ const Sidebar = () => {
             <RadixLink className="NavLink" asChild>
               <Link to={"/comments"}>Comments</Link>
             </RadixLink>
+            <RadixLink className="NavLink" asChild>
+              <Link to={"/categories"}>Categories</Link>
+            </RadixLink>
           </Flex>
         </nav>
 
