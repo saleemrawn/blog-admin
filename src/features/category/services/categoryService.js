@@ -7,4 +7,19 @@ const getCategories = async () => {
   return res.data;
 };
 
-export { getCategories };
+const getCategoryById = async (categoryId) => {
+  const res = await api.get(`${basePath}/${categoryId}`);
+  return res.data;
+};
+
+const createCategory = async (name) => {
+  const res = await api.post(basePath, { name });
+  return res.data;
+};
+
+const updateCategory = async ({ categoryId, name }) => {
+  const res = await api.patch(`${basePath}/${categoryId}`, { name });
+  return res.data;
+};
+
+export { getCategories, getCategoryById, createCategory, updateCategory };

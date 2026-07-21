@@ -1,0 +1,162 @@
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router";
+import { useGetCategoryById, useCreateCategory, useUpdateCategory } from "../";
+import { ConfirmDialog } from "../../../components";
+import {
+  Box,
+  Button,
+  Flex,
+  Heading,
+  Skeleton,
+  Callout,
+} from "@radix-ui/themes";
+import { Form } from "radix-ui";
+
+const CategoryForm = () => {
+  const params = useParams();
+  const {
+    category,
+    isLoading: isGetCategoryLoading,
+    error: getCategoryError,
+  } = useGetCategoryById(Number(params?.categoryId));
+
+  const {
+    createCategory,
+    isLoading: isCreateCategoryLoading,
+    error: createCategoryError,
+  } = useCreateCategory();
+
+  const {
+    updateCategory,
+    isLoading: isUpdateCategoryLoading,
+    error: updateCategoryError,
+  } = useUpdateCategory();
+
+  const [name, setName] = useState("");
+  const [isEdit, setIsEdit] = useState(false);
+
+  const serverError =
+    createCategoryError?.data?.errors || updateCategoryError?.data?.errors;
+
+  const hasServerError = Boolean(serverError);
+
+  useEffect(() => {
+    if (category) {
+      setName(category?.name ?? "");
+      setIsEdit(true);
+    }
+  }, [category]);
+
+  const isLoading =
+    isGetCategoryLoading || isCreateCategoryLoading || isUpdateCategoryLoading;
+
+  const handleSubmit = () => {
+    if (isEdit) {
+      updateCategory({ categoryId: Number(params?.categoryId), name });
+      return;
+    }
+
+    createCategory(name);
+  };
+
+  return (
+    <Box height={"100%"} p={"8"} className="PageBox">
+      <Heading size={"7"} mb={"4"} className="Heading">
+        Add / Edit Category
+      </Heading>
+
+      {hasServerError ? (
+        <Flex direction={"column"} gap={"3"} mt={"6"} mb={"4"}>
+          {serverError.map((err) => {
+            return (
+              <Callout.Root color="red" key={err.msg}>
+                <Callout.Text>{err.msg}</Callout.Text>
+              </Callout.Root>
+            );
+          })}
+        </Flex>
+      ) : null}
+
+      <Skeleton loading={isLoading}>
+        <Form.Root
+          onSubmit={(event) => {
+            event.preventDefault();
+            handleSubmit();
+          }}
+          className="FormRoot"
+        >
+          <Flex direction={"column"} gap={"6"} mb={"6"}>
+            <Form.Field
+              className="FormField"
+              name="title"
+              serverInvalid={hasServerError}
+            >
+              <Flex direction={"column"} gap={"2"}>
+                <Form.Label className="FormLabel">Name</Form.Label>
+
+                <Form.Control asChild>
+                  <input
+                    className="Input"
+                    type="name"
+                    value={name}
+                    onChange={(event) => setName(event.target.value)}
+                    required
+                  />
+                </Form.Control>
+
+                <Form.Message className="FormMessage" match="valueMissing">
+                  Required
+                </Form.Message>
+              </Flex>
+            </Form.Field>
+          </Flex>
+
+          <Flex justify={"between"}>
+            <Button
+              variant={"soft"}
+              color={"gray"}
+              size={"3"}
+              radius={"full"}
+              asChild
+            >
+              <Link to={"/categories"}>Cancel</Link>
+            </Button>
+
+            <Flex gap={"2"}>
+              <Form.Submit asChild>
+                <Button size={"3"} radius={"full"}>
+                  Save & Publish
+                </Button>
+              </Form.Submit>
+
+              {isEdit && category?.deletedAt === null ? (
+                <ConfirmDialog
+                  title={"Delete"}
+                  description={"Are you sure you want to delete?"}
+                  triggerText={"Delete"}
+                  isTriggerButton={true}
+                  triggerButtonSize={"3"}
+                  triggerButtonColour={"crimson"}
+                  onClick={null}
+                />
+              ) : null}
+
+              {isEdit && category?.deletedAt !== null ? (
+                <Button
+                  variant={"soft"}
+                  color={"crimson"}
+                  size={"3"}
+                  radius={"full"}
+                >
+                  Undelete
+                </Button>
+              ) : null}
+            </Flex>
+          </Flex>
+        </Form.Root>
+      </Skeleton>
+    </Box>
+  );
+};
+
+export { CategoryForm };
