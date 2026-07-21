@@ -7,7 +7,7 @@ import { Sidebar } from "./components";
 function App() {
   return (
     <>
-      <Box height={"100vh"} pt={"4"}>
+      <Box height={"100%"} pt={"4"}>
         <Grid
           columns={"1fr"}
           rows={"1fr auto"}
