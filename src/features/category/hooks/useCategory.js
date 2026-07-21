@@ -99,9 +99,57 @@ const useUpdateCategory = () => {
   return { updateCategory, isLoading, error };
 };
 
+const useDeleteCategory = () => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const navigate = useNavigate();
+
+  const deleteCategory = async (categoryId) => {
+    setIsLoading(true);
+
+    try {
+      await categoryService.deleteCategory(categoryId);
+      navigate("/categories");
+      toast.success("Category deleted successfully");
+    } catch (err) {
+      setError(err.response);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return { deleteCategory, isLoading, error };
+};
+
+const useUndeleteCategory = () => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const navigate = useNavigate();
+
+  const undeleteCategory = async (categoryId) => {
+    setIsLoading(true);
+
+    try {
+      await categoryService.undeleteCategory(categoryId);
+      navigate("/categories");
+      toast.success("Category undeleted successfully");
+    } catch (err) {
+      setError(err.response);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return { undeleteCategory, isLoading, error };
+};
+
 export {
   useGetCategories,
   useGetCategoryById,
   useCreateCategory,
   useUpdateCategory,
+  useDeleteCategory,
+  useUndeleteCategory,
 };

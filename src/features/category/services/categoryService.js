@@ -22,4 +22,21 @@ const updateCategory = async ({ categoryId, name }) => {
   return res.data;
 };
 
-export { getCategories, getCategoryById, createCategory, updateCategory };
+const deleteCategory = async (categoryId) => {
+  const res = await api.patch(`${basePath}/${categoryId}/delete`);
+  return res.data;
+};
+
+const undeleteCategory = async (categoryId) => {
+  const res = await api.patch(`${basePath}/${categoryId}/undelete`);
+  return res.data;
+};
+
+export {
+  getCategories,
+  getCategoryById,
+  createCategory,
+  updateCategory,
+  deleteCategory,
+  undeleteCategory,
+};

@@ -1,6 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
-import { useGetCategoryById, useCreateCategory, useUpdateCategory } from "../";
+import {
+  useGetCategoryById,
+  useCreateCategory,
+  useUpdateCategory,
+  useDeleteCategory,
+  useUndeleteCategory,
+} from "../";
 import { ConfirmDialog } from "../../../components";
 import {
   Box,
@@ -32,6 +38,18 @@ const CategoryForm = () => {
     error: updateCategoryError,
   } = useUpdateCategory();
 
+  const {
+    deleteCategory,
+    isLoading: isDeleteCategoryLoading,
+    error: deleteCategoryError,
+  } = useDeleteCategory();
+
+  const {
+    undeleteCategory,
+    isLoading: isUndeleteCategoryLoading,
+    error: undeleteCategoryError,
+  } = useUndeleteCategory();
+
   const [name, setName] = useState("");
   const [isEdit, setIsEdit] = useState(false);
 
@@ -57,6 +75,14 @@ const CategoryForm = () => {
     }
 
     createCategory(name);
+  };
+
+  const handleDeleteCategory = () => {
+    deleteCategory(Number(params?.categoryId));
+  };
+
+  const handleUndeleteCategory = () => {
+    undeleteCategory(Number(params?.categoryId));
   };
 
   return (
@@ -137,7 +163,7 @@ const CategoryForm = () => {
                   isTriggerButton={true}
                   triggerButtonSize={"3"}
                   triggerButtonColour={"crimson"}
-                  onClick={null}
+                  onClick={handleDeleteCategory}
                 />
               ) : null}
 
@@ -147,6 +173,7 @@ const CategoryForm = () => {
                   color={"crimson"}
                   size={"3"}
                   radius={"full"}
+                  onClick={handleUndeleteCategory}
                 >
                   Undelete
                 </Button>
