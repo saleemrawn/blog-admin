@@ -13,6 +13,7 @@ import {
   Heading,
   Skeleton,
   CheckboxCards,
+  Callout,
 } from "@radix-ui/themes";
 import { Form } from "radix-ui";
 
@@ -42,6 +43,11 @@ const PostForm = () => {
     isLoading: isGetCategoriesLoading,
     error: getCategoriesError,
   } = useGetCategories();
+
+  const formServerError =
+    createPostError?.data?.errors || updatePostError?.data?.errors;
+
+  const hasServerError = Boolean(formServerError);
 
   const isLoading =
     isGetPostLoading || isUpdatePostLoading || isGetCategoriesLoading;
@@ -87,6 +93,18 @@ const PostForm = () => {
           {post ? "Edit" : "Create"} Post
         </Heading>
 
+        {hasServerError ? (
+          <Flex direction={"column"} gap={"3"} mt={"6"} mb={"4"}>
+            {serverError.map((err) => {
+              return (
+                <Callout.Root color="red" key={err.msg}>
+                  <Callout.Text>{err.msg}</Callout.Text>
+                </Callout.Root>
+              );
+            })}
+          </Flex>
+        ) : null}
+
         <Form.Root
           onSubmit={(event) => {
             event.preventDefault();
@@ -95,7 +113,11 @@ const PostForm = () => {
           className="FormRoot"
         >
           <Flex direction={"column"} gap={"6"} mb={"6"}>
-            <Form.Field className="FormField" name="title">
+            <Form.Field
+              className="FormField"
+              name="title"
+              serverInvalid={hasServerError}
+            >
               <Flex direction={"column"} gap={"2"}>
                 <Form.Label className="FormLabel">Title</Form.Label>
                 <Form.Message className="FormMessage" match="valueMissing">
@@ -114,7 +136,11 @@ const PostForm = () => {
               </Flex>
             </Form.Field>
 
-            <Form.Field className="FormField" name="content">
+            <Form.Field
+              className="FormField"
+              name="content"
+              serverInvalid={hasServerError}
+            >
               <Flex direction={"column"} gap={"2"}>
                 <Form.Label className="FormLabel">Content</Form.Label>
                 <Form.Message className="FormMessage" match="valueMissing">
