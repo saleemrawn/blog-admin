@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import { useAuthContext } from "../../auth";
-import { useGetPostById, useUpdatePost } from "../";
+import { useGetPostById, useCreatePost, useUpdatePost } from "../";
 import { useGetCategories } from "../../category";
 import { ConfirmDialog } from "../../../components";
 import { Editor } from "@tinymce/tinymce-react";
@@ -26,6 +26,12 @@ const PostForm = () => {
   } = useGetPostById(Number(params.postId));
 
   const {
+    createPost,
+    isLoading: isCreatePostLoading,
+    error: createPostError,
+  } = useCreatePost();
+
+  const {
     updatePost,
     isLoading: isUpdatePostLoading,
     error: updatePostError,
@@ -44,6 +50,7 @@ const PostForm = () => {
   const [content, setContent] = useState("");
   const [selectedCategories, setSelectedCategories] = useState([]);
   const [isEdit, setIsEdit] = useState(false);
+  const editorRef = useRef(null);
 
   useEffect(() => {
     if (post) {
@@ -64,6 +71,13 @@ const PostForm = () => {
       });
       return;
     }
+
+    createPost({
+      authorId: Number(user.id),
+      title,
+      content: editorRef.current?.getContent(),
+      categories: selectedCategories,
+    });
   };
 
   return (
@@ -109,6 +123,7 @@ const PostForm = () => {
 
                 <Editor
                   apiKey="jz01t0zoiav1yhvklcdqev6q4pvnf31vgo82t6v7cvujrg1n"
+                  onInit={(evt, editor) => (editorRef.current = editor)}
                   init={{
                     plugins:
                       "anchor autolink charmap codesample emoticons link lists searchreplace table visualblocks wordcount",

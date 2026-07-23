@@ -53,6 +53,33 @@ const useGetPostById = (postId) => {
   return { post, isLoading, error };
 };
 
+const useCreatePost = () => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const navigate = useNavigate();
+
+  const createPost = async ({ authorId, title, content, categories }) => {
+    setIsLoading(true);
+    try {
+      await postService.createPost({
+        authorId,
+        title,
+        content,
+        categories,
+      });
+
+      navigate("/posts");
+      toast.success("Post created Successful");
+    } catch (err) {
+      setError(err.response);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return { createPost, isLoading, error };
+};
+
 const useUpdatePost = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -80,4 +107,4 @@ const useUpdatePost = () => {
   return { updatePost, isLoading, error };
 };
 
-export { useGetPosts, useGetPostById, useUpdatePost };
+export { useGetPosts, useGetPostById, useCreatePost, useUpdatePost };

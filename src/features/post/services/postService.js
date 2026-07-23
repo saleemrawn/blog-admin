@@ -12,6 +12,17 @@ const getPostById = async (postId) => {
   return res.data;
 };
 
+const createPost = async ({ title, content, authorId, categories }) => {
+  const res = await api.post(basePath, {
+    title,
+    content,
+    authorId,
+    categories,
+  });
+
+  return res.data;
+};
+
 const updatePost = async ({ postId, title, content, categories }) => {
   const res = await api.put(`${basePath}/${postId}`, {
     postId,
@@ -23,4 +34,4 @@ const updatePost = async ({ postId, title, content, categories }) => {
   return res.data;
 };
 
-export { getPosts, getPostById, updatePost };
+export { getPosts, getPostById, createPost, updatePost };
