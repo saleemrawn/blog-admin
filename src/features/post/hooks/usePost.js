@@ -1,0 +1,58 @@
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
+import toast from "react-hot-toast";
+import * as postService from "../services/postService";
+
+const useGetPostById = (postId) => {
+  const [post, setPost] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const getPostById = async () => {
+    setIsLoading(true);
+
+    try {
+      const post = await postService.getPostById(postId);
+      setPost(post.data);
+    } catch (err) {
+      setError(err.response);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    getPostById();
+  }, [postId]);
+
+  return { post, isLoading, error };
+};
+
+const useUpdatePost = () => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const navigate = useNavigate();
+
+  const updatePost = async ({ postId, title, content, categories }) => {
+    setIsLoading(true);
+    try {
+      await postService.updatePost({
+        postId,
+        title,
+        content,
+        categories,
+      });
+
+      navigate("/posts");
+      toast.success("Post update Successful");
+    } catch (err) {
+      setError(err.response);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return { updatePost, isLoading, error };
+};
+
+export { useGetPostById, useUpdatePost };

@@ -1,0 +1,204 @@
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router";
+import { useAuthContext } from "../../auth";
+import { useGetPostById, useUpdatePost } from "../";
+import { useGetCategories } from "../../category";
+import { ConfirmDialog } from "../../../components";
+import { Editor } from "@tinymce/tinymce-react";
+import {
+  Text,
+  Box,
+  Button,
+  Flex,
+  Heading,
+  Skeleton,
+  CheckboxCards,
+} from "@radix-ui/themes";
+import { Form } from "radix-ui";
+
+const PostForm = () => {
+  const { user } = useAuthContext();
+  const params = useParams();
+  const {
+    post,
+    isLoading: isGetPostLoading,
+    error: getPostError,
+  } = useGetPostById(Number(params.postId));
+
+  const {
+    updatePost,
+    isLoading: isUpdatePostLoading,
+    error: updatePostError,
+  } = useUpdatePost();
+
+  const {
+    categories,
+    isLoading: isGetCategoriesLoading,
+    error: getCategoriesError,
+  } = useGetCategories();
+
+  const isLoading =
+    isGetPostLoading || isUpdatePostLoading || isGetCategoriesLoading;
+
+  const [title, setTitle] = useState("");
+  const [content, setContent] = useState("");
+  const [selectedCategories, setSelectedCategories] = useState([]);
+  const [isEdit, setIsEdit] = useState(false);
+
+  useEffect(() => {
+    if (post) {
+      setTitle(post?.title);
+      setContent(post?.content);
+      setSelectedCategories(post?.categories.map((category) => category.id));
+      setIsEdit(true);
+    }
+  }, [post]);
+
+  const handleSubmit = () => {
+    if (isEdit) {
+      updatePost({
+        postId: Number(params.postId),
+        title,
+        content,
+        categories: selectedCategories,
+      });
+      return;
+    }
+  };
+
+  return (
+    <Box height={"100%"} p={"8"} className="PageBox">
+      <Skeleton loading={isLoading}>
+        <Heading size={"7"} mb={"4"} className="Heading">
+          {post ? "Edit" : "Create"} Post
+        </Heading>
+
+        <Form.Root
+          onSubmit={(event) => {
+            event.preventDefault();
+            handleSubmit();
+          }}
+          className="FormRoot"
+        >
+          <Flex direction={"column"} gap={"6"} mb={"6"}>
+            <Form.Field className="FormField" name="title">
+              <Flex direction={"column"} gap={"2"}>
+                <Form.Label className="FormLabel">Title</Form.Label>
+                <Form.Message className="FormMessage" match="valueMissing">
+                  Please enter a title
+                </Form.Message>
+
+                <Form.Control asChild>
+                  <input
+                    className="Input"
+                    type="title"
+                    value={title}
+                    onChange={(event) => setTitle(event.target.value)}
+                    required
+                  />
+                </Form.Control>
+              </Flex>
+            </Form.Field>
+
+            <Form.Field className="FormField" name="content">
+              <Flex direction={"column"} gap={"2"}>
+                <Form.Label className="FormLabel">Content</Form.Label>
+                <Form.Message className="FormMessage" match="valueMissing">
+                  Please enter blog content
+                </Form.Message>
+
+                <Editor
+                  apiKey="jz01t0zoiav1yhvklcdqev6q4pvnf31vgo82t6v7cvujrg1n"
+                  init={{
+                    plugins:
+                      "anchor autolink charmap codesample emoticons link lists searchreplace table visualblocks wordcount",
+                    toolbar:
+                      "undo redo | blocks fontsize | bold italic underline strikethrough | link table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat",
+                  }}
+                  initialValue={content}
+                  required
+                />
+              </Flex>
+            </Form.Field>
+
+            <Flex direction={"column"} gap={"6"} mb={"6"}>
+              <Form.Field className="FormField" name="category">
+                <Flex direction={"column"} gap={"2"}>
+                  <Form.Label className="FormLabel">Categories</Form.Label>
+                  <Form.Message className="FormMessage" match="valueMissing">
+                    Please select a category
+                  </Form.Message>
+
+                  <CheckboxCards.Root
+                    columns={{ initial: "1", sm: "5" }}
+                    value={selectedCategories}
+                    onValueChange={setSelectedCategories}
+                  >
+                    {categories.map((category) => {
+                      if (category.deletedAt === null) {
+                        return (
+                          <CheckboxCards.Item
+                            key={category.id}
+                            value={category.id}
+                          >
+                            <Text>{category.name}</Text>
+                          </CheckboxCards.Item>
+                        );
+                      }
+                    })}
+                  </CheckboxCards.Root>
+                </Flex>
+              </Form.Field>
+            </Flex>
+          </Flex>
+
+          <Flex justify={"between"}>
+            <Button
+              variant={"soft"}
+              color={"gray"}
+              size={"3"}
+              radius={"full"}
+              asChild
+            >
+              <Link to={"/posts"}>Cancel</Link>
+            </Button>
+
+            <Flex gap={"2"}>
+              <Form.Submit asChild>
+                <Button size={"3"} radius={"full"}>
+                  Save & Publish
+                </Button>
+              </Form.Submit>
+
+              {isEdit && post.deletedAt === null ? (
+                <ConfirmDialog
+                  title={"Delete"}
+                  description={"Are you sure you want to delete the post?"}
+                  triggerText={"Delete"}
+                  isTriggerButton={true}
+                  triggerButtonSize={"3"}
+                  triggerButtonColour={"crimson"}
+                  onClick={() => onDelete(null)}
+                />
+              ) : null}
+
+              {isEdit && post.deletedAt !== null ? (
+                <Button
+                  variant={"soft"}
+                  color={"gray"}
+                  size={"3"}
+                  radius={"full"}
+                  onClick={null}
+                >
+                  Undelete
+                </Button>
+              ) : null}
+            </Flex>
+          </Flex>
+        </Form.Root>
+      </Skeleton>
+    </Box>
+  );
+};
+
+export { PostForm };

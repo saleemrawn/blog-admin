@@ -1,0 +1,21 @@
+import api from "../../../adapters/api";
+
+const basePath = "/posts";
+
+const getPostById = async (postId) => {
+  const res = await api.get(`${basePath}/${postId}`);
+  return res.data;
+};
+
+const updatePost = async ({ postId, title, content, categories }) => {
+  const res = await api.put(`${basePath}/${postId}`, {
+    postId,
+    title,
+    content,
+    categories,
+  });
+
+  return res.data;
+};
+
+export { getPostById, updatePost };
