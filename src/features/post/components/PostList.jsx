@@ -46,11 +46,11 @@ const PostList = ({ posts }) => {
             </Table.Cell>
 
             <Table.RowHeaderCell>
-              {format(post.createdAt, "ee/MM/yyyy - HH:ssaaa")}
+              {format(post.createdAt, "dd/MM/yyyy - kk:mmaaa")}
             </Table.RowHeaderCell>
 
             <Table.RowHeaderCell>
-              {format(post.updatedAt, "ee/MM/yyyy - HH:ssaaa")}
+              {format(post.updatedAt, "dd/MM/yyyy - kk:mmaaa")}
             </Table.RowHeaderCell>
 
             <Table.Cell>
