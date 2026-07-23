@@ -3,6 +3,31 @@ import { useNavigate } from "react-router";
 import toast from "react-hot-toast";
 import * as postService from "../services/postService";
 
+const useGetPosts = () => {
+  const [posts, setPosts] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const getPosts = async () => {
+    setIsLoading(true);
+
+    try {
+      const posts = await postService.getPosts();
+      setPosts(posts.data);
+    } catch (err) {
+      setError(err.response);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    getPosts();
+  }, []);
+
+  return { posts, isLoading, error };
+};
+
 const useGetPostById = (postId) => {
   const [post, setPost] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -55,4 +80,4 @@ const useUpdatePost = () => {
   return { updatePost, isLoading, error };
 };
 
-export { useGetPostById, useUpdatePost };
+export { useGetPosts, useGetPostById, useUpdatePost };
