@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import { useAuthContext } from "../../auth";
-import { useGetPostById, useCreatePost, useUpdatePost } from "../";
+import {
+  useGetPostById,
+  useCreatePost,
+  useUpdatePost,
+  useDeletePost,
+} from "../";
 import { useGetCategories } from "../../category";
 import { ConfirmDialog } from "../../../components";
 import { Editor } from "@tinymce/tinymce-react";
@@ -37,6 +42,12 @@ const PostForm = () => {
     isLoading: isUpdatePostLoading,
     error: updatePostError,
   } = useUpdatePost();
+
+  const {
+    deletePost,
+    isLoading: isDeletePostLoading,
+    error: deletePostError,
+  } = useDeletePost();
 
   const {
     categories,
@@ -84,6 +95,10 @@ const PostForm = () => {
       content: editorRef.current?.getContent(),
       categories: selectedCategories,
     });
+  };
+
+  const handleDelete = () => {
+    deletePost(Number(params.postId));
   };
 
   return (
@@ -219,7 +234,7 @@ const PostForm = () => {
                   isTriggerButton={true}
                   triggerButtonSize={"3"}
                   triggerButtonColour={"crimson"}
-                  onClick={() => onDelete(null)}
+                  onClick={handleDelete}
                 />
               ) : null}
 

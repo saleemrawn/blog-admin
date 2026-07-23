@@ -107,4 +107,32 @@ const useUpdatePost = () => {
   return { updatePost, isLoading, error };
 };
 
-export { useGetPosts, useGetPostById, useCreatePost, useUpdatePost };
+const useDeletePost = () => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const navigate = useNavigate();
+
+  const deletePost = async (postId) => {
+    setIsLoading(true);
+    try {
+      await postService.deletePost(postId);
+
+      navigate("/posts");
+      toast.success("Post deleted successfully");
+    } catch (err) {
+      setError(err.response);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return { deletePost, isLoading, error };
+};
+
+export {
+  useGetPosts,
+  useGetPostById,
+  useCreatePost,
+  useUpdatePost,
+  useDeletePost,
+};

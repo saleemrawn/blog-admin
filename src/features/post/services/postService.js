@@ -34,4 +34,9 @@ const updatePost = async ({ postId, title, content, categories }) => {
   return res.data;
 };
 
-export { getPosts, getPostById, createPost, updatePost };
+const deletePost = async (postId) => {
+  const res = await api.delete(`${basePath}/${postId}`);
+  return res.data;
+};
+
+export { getPosts, getPostById, createPost, updatePost, deletePost };
