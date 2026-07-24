@@ -6,6 +6,7 @@ import {
   useCreatePost,
   useUpdatePost,
   useDeletePost,
+  useUndeletePost,
 } from "../";
 import { useGetCategories } from "../../category";
 import { ConfirmDialog } from "../../../components";
@@ -50,6 +51,12 @@ const PostForm = () => {
   } = useDeletePost();
 
   const {
+    undeletePost,
+    isLoading: isUndeletePostLoading,
+    error: undeletePostError,
+  } = useUndeletePost();
+
+  const {
     categories,
     isLoading: isGetCategoriesLoading,
     error: getCategoriesError,
@@ -61,7 +68,10 @@ const PostForm = () => {
   const hasServerError = Boolean(formServerError);
 
   const isLoading =
-    isGetPostLoading || isUpdatePostLoading || isGetCategoriesLoading;
+    isGetPostLoading ||
+    isUpdatePostLoading ||
+    isGetCategoriesLoading ||
+    isDeletePostLoading;
 
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
@@ -99,6 +109,10 @@ const PostForm = () => {
 
   const handleDelete = () => {
     deletePost(Number(params.postId));
+  };
+
+  const handleUndelete = () => {
+    undeletePost(Number(params.postId));
   };
 
   return (
@@ -240,11 +254,12 @@ const PostForm = () => {
 
               {isEdit && post.deletedAt !== null ? (
                 <Button
+                  type={"button"}
                   variant={"soft"}
                   color={"gray"}
                   size={"3"}
                   radius={"full"}
-                  onClick={null}
+                  onClick={handleUndelete}
                 >
                   Undelete
                 </Button>

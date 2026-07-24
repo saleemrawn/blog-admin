@@ -39,4 +39,18 @@ const deletePost = async (postId) => {
   return res.data;
 };
 
-export { getPosts, getPostById, createPost, updatePost, deletePost };
+const undeletePost = async (postId) => {
+  const res = await api.patch(`${basePath}/${postId}`, {
+    operation: "undelete",
+  });
+  return res.data;
+};
+
+export {
+  getPosts,
+  getPostById,
+  createPost,
+  updatePost,
+  deletePost,
+  undeletePost,
+};

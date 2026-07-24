@@ -129,10 +129,33 @@ const useDeletePost = () => {
   return { deletePost, isLoading, error };
 };
 
+const useUndeletePost = () => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const navigate = useNavigate();
+
+  const undeletePost = async (postId) => {
+    setIsLoading(true);
+    try {
+      await postService.undeletePost(postId);
+
+      navigate("/posts");
+      toast.success("Post undeleted successfully");
+    } catch (err) {
+      setError(err.response);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return { undeletePost, isLoading, error };
+};
+
 export {
   useGetPosts,
   useGetPostById,
   useCreatePost,
   useUpdatePost,
   useDeletePost,
+  useUndeletePost,
 };
