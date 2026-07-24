@@ -24,7 +24,8 @@ const createPost = async ({ title, content, authorId, categories }) => {
 };
 
 const updatePost = async ({ postId, title, content, categories }) => {
-  const res = await api.put(`${basePath}/${postId}`, {
+  const res = await api.patch(`${basePath}/${postId}`, {
+    operation: "update",
     postId,
     title,
     content,
