@@ -96,7 +96,7 @@ const useUpdatePost = () => {
       });
 
       navigate("/posts");
-      toast.success("Post update Successful");
+      toast.success("Post updated successfully");
     } catch (err) {
       setError(err.response);
     } finally {
