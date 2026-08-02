@@ -18,7 +18,10 @@ const createCategory = async (name) => {
 };
 
 const updateCategory = async ({ categoryId, name }) => {
-  const res = await api.patch(`${basePath}/${categoryId}`, { name });
+  const res = await api.patch(`${basePath}/${categoryId}`, {
+    operation: "update",
+    name,
+  });
   return res.data;
 };
 
