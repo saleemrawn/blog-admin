@@ -23,7 +23,7 @@ const updateCategory = async ({ categoryId, name }) => {
 };
 
 const deleteCategory = async (categoryId) => {
-  const res = await api.patch(`${basePath}/${categoryId}/delete`);
+  const res = await api.delete(`${basePath}/${categoryId}`);
   return res.data;
 };
 
