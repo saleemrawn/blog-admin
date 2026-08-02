@@ -25,12 +25,13 @@ import { Form } from "radix-ui";
 
 const PostForm = () => {
   const { user } = useAuthContext();
-  const params = useParams();
+
   const {
+    getPostById,
     post,
     isLoading: isGetPostLoading,
     error: getPostError,
-  } = useGetPostById(Number(params.postId));
+  } = useGetPostById();
 
   const {
     createPost,
@@ -62,6 +63,9 @@ const PostForm = () => {
     error: getCategoriesError,
   } = useGetCategories();
 
+  const params = useParams();
+  const postId = Number(params.postId);
+
   const formServerError =
     createPostError?.data?.errors || updatePostError?.data?.errors;
 
@@ -80,18 +84,24 @@ const PostForm = () => {
   const editorRef = useRef(null);
 
   useEffect(() => {
-    if (post) {
-      setTitle(post?.title);
-      setContent(post?.content);
-      setSelectedCategories(post?.categories.map((category) => category.id));
+    if (postId) {
       setIsEdit(true);
+      getPostById(postId);
+    }
+  }, [postId]);
+
+  useEffect(() => {
+    if (post) {
+      setTitle(post.title);
+      setContent(post.content);
+      setSelectedCategories(post.categories.map((category) => category.id));
     }
   }, [post]);
 
   const handleSubmit = () => {
     if (isEdit) {
       updatePost({
-        postId: Number(params.postId),
+        postId,
         title,
         content,
         categories: selectedCategories,
@@ -108,11 +118,11 @@ const PostForm = () => {
   };
 
   const handleDelete = () => {
-    deletePost(Number(params.postId));
+    deletePost(postId);
   };
 
   const handleUndelete = () => {
-    undeletePost(Number(params.postId));
+    undeletePost(postId);
   };
 
   return (
@@ -205,7 +215,7 @@ const PostForm = () => {
                     onValueChange={setSelectedCategories}
                   >
                     {categories.map((category) => {
-                      if (category.deletedAt === null) {
+                      if (category?.deletedAt === null) {
                         return (
                           <CheckboxCards.Item
                             key={category.id}
@@ -240,7 +250,7 @@ const PostForm = () => {
                 </Button>
               </Form.Submit>
 
-              {isEdit && post.deletedAt === null ? (
+              {isEdit && post?.deletedAt === null ? (
                 <ConfirmDialog
                   title={"Delete"}
                   description={"Are you sure you want to delete the post?"}
@@ -252,7 +262,7 @@ const PostForm = () => {
                 />
               ) : null}
 
-              {isEdit && post.deletedAt !== null ? (
+              {isEdit && post?.deletedAt !== null ? (
                 <Button
                   type={"button"}
                   variant={"soft"}

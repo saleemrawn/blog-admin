@@ -28,12 +28,12 @@ const useGetPosts = () => {
   return { posts, isLoading, error };
 };
 
-const useGetPostById = (postId) => {
+const useGetPostById = () => {
   const [post, setPost] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const getPostById = async () => {
+  const getPostById = async (postId) => {
     setIsLoading(true);
 
     try {
@@ -46,11 +46,7 @@ const useGetPostById = (postId) => {
     }
   };
 
-  useEffect(() => {
-    getPostById();
-  }, [postId]);
-
-  return { post, isLoading, error };
+  return { getPostById, post, isLoading, error };
 };
 
 const useCreatePost = () => {
