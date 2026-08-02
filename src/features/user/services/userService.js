@@ -29,7 +29,9 @@ const deleteUser = async (userId) => {
 };
 
 const undeleteUser = async (userId) => {
-  const res = await api.patch(`${basepath}/${userId}`);
+  const res = await api.patch(`${basepath}/${userId}`, {
+    operation: "undelete",
+  });
   return res.data;
 };
 
