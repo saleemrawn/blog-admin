@@ -28,7 +28,9 @@ const deleteCategory = async (categoryId) => {
 };
 
 const undeleteCategory = async (categoryId) => {
-  const res = await api.patch(`${basePath}/${categoryId}/undelete`);
+  const res = await api.patch(`${basePath}/${categoryId}`, {
+    operation: "undelete",
+  });
   return res.data;
 };
 
