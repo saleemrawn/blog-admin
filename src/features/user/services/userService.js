@@ -13,7 +13,8 @@ const getUserById = async (userId) => {
 };
 
 const updateUser = async ({ userId, firstName, lastName, role }) => {
-  const res = await api.put(`${basepath}/${userId}`, {
+  const res = await api.patch(`${basepath}/${userId}`, {
+    operation: "update",
     userId,
     firstName,
     lastName,
