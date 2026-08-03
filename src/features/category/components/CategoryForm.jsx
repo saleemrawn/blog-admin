@@ -88,7 +88,7 @@ const CategoryForm = () => {
   return (
     <Box height={"100%"} p={"8"} className="PageBox">
       <Heading size={"7"} mb={"4"} className="Heading">
-        Add / Edit Category
+        {isEdit ? "Edit" : "Create"} Category
       </Heading>
 
       {hasServerError ? (
