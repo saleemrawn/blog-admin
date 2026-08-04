@@ -66,6 +66,11 @@ const PostForm = () => {
   const params = useParams();
   const postId = Number(params.postId);
 
+  const serverErrors =
+    getPostError || deletePostError || undeletePostError || getCategoriesError;
+
+  if (serverErrors) throw serverErrors;
+
   const formValidationErrors =
     createPostError?.data?.errors || updatePostError?.data?.errors;
 
