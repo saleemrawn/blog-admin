@@ -45,8 +45,8 @@ const UserForm = () => {
   const [lastName, setLastName] = useState("");
   const [role, setRole] = useState("");
 
-  const serverError = updateUserError?.data?.errors;
-  const hasServerError = Boolean(serverError);
+  const formValidationErrors = updateUserError?.data?.errors;
+  const hasServerError = Boolean(formValidationErrors);
 
   useEffect(() => {
     setFirstName(user?.firstName ?? "");
@@ -74,7 +74,7 @@ const UserForm = () => {
 
       {hasServerError ? (
         <Flex direction={"column"} gap={"3"} mt={"6"} mb={"4"}>
-          {serverError.map((err) => {
+          {formValidationErrors.map((err) => {
             return (
               <Callout.Root color="red" key={err.msg}>
                 <Callout.Text>{err.msg}</Callout.Text>
