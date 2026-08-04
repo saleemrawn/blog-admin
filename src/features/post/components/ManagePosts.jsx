@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { useNavigate, Link } from "react-router";
-import { useAuthContext } from "../../auth";
 import { useGetPosts } from "../";
 import { PostList } from "./PostList";
 import {
@@ -13,15 +12,7 @@ import {
 } from "@radix-ui/themes";
 
 const ManagePosts = () => {
-  const { isLoggedIn, isLoading } = useAuthContext();
   const { posts, isLoading: isPostsLoading, error } = useGetPosts();
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    if (!isLoggedIn && !isLoading) {
-      navigate("/login", { replace: true });
-    }
-  }, [isLoggedIn, isLoading]);
 
   return (
     <>

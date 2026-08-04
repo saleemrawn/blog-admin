@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { useNavigate, Link } from "react-router";
-import { useAuthContext } from "../../auth";
 import { useGetUsers, UserList } from "../";
 import {
   Box,
@@ -12,15 +11,7 @@ import {
 } from "@radix-ui/themes";
 
 const ManageUsers = () => {
-  const { isLoggedIn, isLoading } = useAuthContext();
   const { users, isLoading: isUsersLoading, error: usersError } = useGetUsers();
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    if (!isLoggedIn && !isLoading) {
-      navigate("/login", { replace: true });
-    }
-  }, [isLoggedIn, isLoading]);
 
   return (
     <>
