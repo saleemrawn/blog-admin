@@ -9,6 +9,8 @@ import { ManageComments } from "./features/comment";
 import { ManageUsers, UserForm } from "./features/user";
 import { CategoryForm, ManageCategories } from "./features/category";
 import { PostForm } from "./features/post/components/PostForm.jsx";
+import { ErrorBoundary } from "react-error-boundary";
+import { ErrorFallback } from "./components/ErrorFallback.jsx";
 import App from "./App.jsx";
 import "@radix-ui/themes/styles.css";
 
@@ -24,7 +26,14 @@ const router = createBrowserRouter([
         element: <ManagePosts />,
       },
       { path: "/posts/create", element: <PostForm /> },
-      { path: "/posts/edit/:postId", element: <PostForm /> },
+      {
+        path: "/posts/edit/:postId",
+        element: (
+          <ErrorBoundary FallbackComponent={ErrorFallback}>
+            <PostForm />
+          </ErrorBoundary>
+        ),
+      },
       { path: "/users", element: <ManageUsers /> },
       { path: "/users/edit/:userId", element: <UserForm /> },
       { path: "/comments", element: <ManageComments /> },
