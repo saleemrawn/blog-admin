@@ -45,6 +45,9 @@ const UserForm = () => {
   const [lastName, setLastName] = useState("");
   const [role, setRole] = useState("");
 
+  const serverErrors = getUserError || deleteUserError || undeleteUserError;
+  if (serverErrors) throw serverErrors;
+
   const formValidationErrors = updateUserError?.data?.errors;
   const hasValidationErrors = Boolean(formValidationErrors);
 
