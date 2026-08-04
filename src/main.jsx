@@ -39,7 +39,14 @@ const router = createBrowserRouter([
       { path: "/comments", element: <ManageComments /> },
       { path: "/categories", element: <ManageCategories /> },
       { path: "/categories/create", element: <CategoryForm /> },
-      { path: "/categories/edit/:categoryId", element: <CategoryForm /> },
+      {
+        path: "/categories/edit/:categoryId",
+        element: (
+          <ErrorBoundary FallbackComponent={ErrorFallback}>
+            <CategoryForm />
+          </ErrorBoundary>
+        ),
+      },
     ],
   },
   {
