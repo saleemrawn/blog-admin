@@ -71,6 +71,7 @@ const useUpdateUser = () => {
       navigate("/users");
       toast.success("User updated successfully");
     } catch (err) {
+      toast.error(`${err.response?.data?.message} (${err.response?.status})`);
       setError(err.response);
     } finally {
       setIsLoading(false);
