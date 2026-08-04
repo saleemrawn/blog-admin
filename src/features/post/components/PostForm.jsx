@@ -69,7 +69,7 @@ const PostForm = () => {
   const formValidationErrors =
     createPostError?.data?.errors || updatePostError?.data?.errors;
 
-  const hasServerError = Boolean(formValidationErrors);
+  const hasValidationErrors = Boolean(formValidationErrors);
 
   const isLoading =
     isGetPostLoading ||
@@ -132,7 +132,7 @@ const PostForm = () => {
           {post ? "Edit" : "Create"} Post
         </Heading>
 
-        {hasServerError ? (
+        {hasValidationErrors ? (
           <Flex direction={"column"} gap={"3"} mt={"6"} mb={"4"}>
             {formValidationErrors.map((err) => {
               return (
@@ -155,7 +155,7 @@ const PostForm = () => {
             <Form.Field
               className="FormField"
               name="title"
-              serverInvalid={hasServerError}
+              serverInvalid={hasValidationErrors}
             >
               <Flex direction={"column"} gap={"2"}>
                 <Form.Label className="FormLabel">Title</Form.Label>
@@ -178,7 +178,7 @@ const PostForm = () => {
             <Form.Field
               className="FormField"
               name="content"
-              serverInvalid={hasServerError}
+              serverInvalid={hasValidationErrors}
             >
               <Flex direction={"column"} gap={"2"}>
                 <Form.Label className="FormLabel">Content</Form.Label>
