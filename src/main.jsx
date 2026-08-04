@@ -1,7 +1,12 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router";
-import { LoginForm, AuthProvider, useAuthContext } from "./features/auth";
+import {
+  LoginForm,
+  AuthProvider,
+  useAuthContext,
+  ProtectedRoute,
+} from "./features/auth";
 import { RootErrorBoundary } from "./components/RootErrorBoundary.jsx";
 import { Theme } from "@radix-ui/themes";
 import { ManagePosts } from "./features/post";
@@ -17,7 +22,11 @@ import "@radix-ui/themes/styles.css";
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <App />,
+    element: (
+      <ProtectedRoute>
+        <App />
+      </ProtectedRoute>
+    ),
     ErrorBoundary: RootErrorBoundary,
     children: [
       { index: true, element: <ManagePosts /> },
