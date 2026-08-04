@@ -29,7 +29,7 @@ const useGetUsers = () => {
 };
 
 const useGetUser = (userId) => {
-  const [user, setUsers] = useState({});
+  const [user, setUser] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -38,7 +38,7 @@ const useGetUser = (userId) => {
 
     try {
       const user = await userService.getUserById(userId);
-      setUsers(user.data);
+      setUser(user.data);
     } catch (err) {
       setError(err.response);
     } finally {
