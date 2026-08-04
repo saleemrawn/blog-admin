@@ -1,10 +1,53 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { createBrowserRouter, RouterProvider } from "react-router";
+import { LoginForm, AuthProvider, useAuthContext } from "./features/auth";
+import { Theme } from "@radix-ui/themes";
+import { ManagePosts } from "./features/post";
+import { ManageComments } from "./features/comment";
+import { ManageUsers, UserForm } from "./features/user";
+import { CategoryForm, ManageCategories } from "./features/category";
+import { PostForm } from "./features/post/components/PostForm.jsx";
+import App from "./App.jsx";
+import "@radix-ui/themes/styles.css";
 
-createRoot(document.getElementById('root')).render(
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <App />,
+    children: [
+      { index: true, element: <ManagePosts /> },
+      {
+        path: "/posts",
+        element: <ManagePosts />,
+      },
+      { path: "/posts/create", element: <PostForm /> },
+      { path: "/posts/edit/:postId", element: <PostForm /> },
+      { path: "/users", element: <ManageUsers /> },
+      { path: "/users/edit/:userId", element: <UserForm /> },
+      { path: "/comments", element: <ManageComments /> },
+      { path: "/categories", element: <ManageCategories /> },
+      { path: "/categories/create", element: <CategoryForm /> },
+      { path: "/categories/edit/:categoryId", element: <CategoryForm /> },
+    ],
+  },
+  {
+    path: "/login",
+    element: <LoginForm />,
+  },
+]);
+
+createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <App />
+    <AuthProvider>
+      <Theme
+        panelBackground="solid"
+        radius="none"
+        scaling="110%"
+        hasBackground={false}
+      >
+        <RouterProvider router={router} />
+      </Theme>
+    </AuthProvider>
   </StrictMode>,
-)
+);
