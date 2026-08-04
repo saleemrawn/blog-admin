@@ -1,6 +1,5 @@
 import * as commentService from "../services/commentService";
 import { useEffect, useState } from "react";
-import { getErrorDetails } from "../../../httpErrors";
 import toast from "react-hot-toast";
 
 const useGetAllComments = () => {

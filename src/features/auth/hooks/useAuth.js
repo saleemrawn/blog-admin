@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { useAuthContext } from "../";
-import { getErrorDetails } from "../../../httpErrors";
 import * as authService from "../services/authService";
 import toast from "react-hot-toast";
 
