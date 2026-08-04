@@ -53,10 +53,10 @@ const CategoryForm = () => {
   const [name, setName] = useState("");
   const [isEdit, setIsEdit] = useState(false);
 
-  const serverError =
+  const formValidationErrors =
     createCategoryError?.data?.errors || updateCategoryError?.data?.errors;
 
-  const hasServerError = Boolean(serverError);
+  const hasServerError = Boolean(formValidationErrors);
 
   useEffect(() => {
     if (category) {
@@ -93,7 +93,7 @@ const CategoryForm = () => {
 
       {hasServerError ? (
         <Flex direction={"column"} gap={"3"} mt={"6"} mb={"4"}>
-          {serverError.map((err) => {
+          {formValidationErrors.map((err) => {
             return (
               <Callout.Root color="red" key={err.msg}>
                 <Callout.Text>{err.msg}</Callout.Text>
