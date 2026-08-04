@@ -66,10 +66,10 @@ const PostForm = () => {
   const params = useParams();
   const postId = Number(params.postId);
 
-  const formServerError =
+  const formValidationErrors =
     createPostError?.data?.errors || updatePostError?.data?.errors;
 
-  const hasServerError = Boolean(formServerError);
+  const hasServerError = Boolean(formValidationErrors);
 
   const isLoading =
     isGetPostLoading ||
@@ -134,7 +134,7 @@ const PostForm = () => {
 
         {hasServerError ? (
           <Flex direction={"column"} gap={"3"} mt={"6"} mb={"4"}>
-            {serverError.map((err) => {
+            {formValidationErrors.map((err) => {
               return (
                 <Callout.Root color="red" key={err.msg}>
                   <Callout.Text>{err.msg}</Callout.Text>
