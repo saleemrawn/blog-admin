@@ -25,7 +25,7 @@ const AuthProvider = ({ children }) => {
     };
 
     checkStatus();
-  }, [isLoggedIn]);
+  }, []);
 
   const contextValue = useMemo(
     () => ({ isLoggedIn, isLoading, user, setAuth, setIsLoading }),
