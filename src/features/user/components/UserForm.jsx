@@ -46,7 +46,7 @@ const UserForm = () => {
   const [role, setRole] = useState("");
 
   const formValidationErrors = updateUserError?.data?.errors;
-  const hasServerError = Boolean(formValidationErrors);
+  const hasValidationErrors = Boolean(formValidationErrors);
 
   useEffect(() => {
     setFirstName(user?.firstName ?? "");
@@ -72,7 +72,7 @@ const UserForm = () => {
         Edit User
       </Heading>
 
-      {hasServerError ? (
+      {hasValidationErrors ? (
         <Flex direction={"column"} gap={"3"} mt={"6"} mb={"4"}>
           {formValidationErrors.map((err) => {
             return (
@@ -112,7 +112,7 @@ const UserForm = () => {
             <Form.Field
               className="FormField"
               name="firstName"
-              serverInvalid={hasServerError}
+              serverInvalid={hasValidationErrors}
             >
               <Flex direction={"column"} gap={"2"}>
                 <Form.Label className="FormLabel">First Name</Form.Label>
@@ -136,7 +136,7 @@ const UserForm = () => {
             <Form.Field
               className="FormField"
               name="lastName"
-              serverInvalid={hasServerError}
+              serverInvalid={hasValidationErrors}
             >
               <Flex direction={"column"} gap={"2"}>
                 <Form.Label className="FormLabel">Last Name</Form.Label>
