@@ -56,7 +56,7 @@ const CategoryForm = () => {
   const formValidationErrors =
     createCategoryError?.data?.errors || updateCategoryError?.data?.errors;
 
-  const hasServerError = Boolean(formValidationErrors);
+  const hasValidationErrors = Boolean(formValidationErrors);
 
   useEffect(() => {
     if (category) {
@@ -91,7 +91,7 @@ const CategoryForm = () => {
         {isEdit ? "Edit" : "Create"} Category
       </Heading>
 
-      {hasServerError ? (
+      {hasValidationErrors ? (
         <Flex direction={"column"} gap={"3"} mt={"6"} mb={"4"}>
           {formValidationErrors.map((err) => {
             return (
@@ -115,7 +115,7 @@ const CategoryForm = () => {
             <Form.Field
               className="FormField"
               name="title"
-              serverInvalid={hasServerError}
+              serverInvalid={hasValidationErrors}
             >
               <Flex direction={"column"} gap={"2"}>
                 <Form.Label className="FormLabel">Name</Form.Label>
