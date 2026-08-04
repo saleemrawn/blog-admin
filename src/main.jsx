@@ -35,7 +35,14 @@ const router = createBrowserRouter([
         ),
       },
       { path: "/users", element: <ManageUsers /> },
-      { path: "/users/edit/:userId", element: <UserForm /> },
+      {
+        path: "/users/edit/:userId",
+        element: (
+          <ErrorBoundary FallbackComponent={ErrorFallback}>
+            <UserForm />
+          </ErrorBoundary>
+        ),
+      },
       { path: "/comments", element: <ManageComments /> },
       { path: "/categories", element: <ManageCategories /> },
       { path: "/categories/create", element: <CategoryForm /> },
