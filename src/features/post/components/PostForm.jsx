@@ -192,7 +192,8 @@ const PostForm = () => {
                 </Form.Message>
 
                 <Editor
-                  apiKey="jz01t0zoiav1yhvklcdqev6q4pvnf31vgo82t6v7cvujrg1n"
+                  tinymceScriptSrc="/tinymce/tinymce.min.js"
+                  licenseKey="gpl"
                   onInit={(evt, editor) => (editorRef.current = editor)}
                   init={{
                     plugins:
