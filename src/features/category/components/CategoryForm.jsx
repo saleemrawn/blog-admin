@@ -20,11 +20,14 @@ import { Form } from "radix-ui";
 
 const CategoryForm = () => {
   const params = useParams();
+  const categoryId = Number(params.categoryId);
+
   const {
+    getCategoryById,
     category,
     isLoading: isGetCategoryLoading,
     error: getCategoryError,
-  } = useGetCategoryById(Number(params?.categoryId));
+  } = useGetCategoryById(categoryId);
 
   const {
     createCategory,
@@ -64,6 +67,13 @@ const CategoryForm = () => {
   const hasValidationErrors = Boolean(formValidationErrors);
 
   useEffect(() => {
+    if (categoryId) {
+      setIsEdit(true);
+      getCategoryById(categoryId);
+    }
+  }, [categoryId]);
+
+  useEffect(() => {
     if (category) {
       setName(category?.name ?? "");
       setIsEdit(true);
@@ -75,7 +85,7 @@ const CategoryForm = () => {
 
   const handleSubmit = () => {
     if (isEdit) {
-      updateCategory({ categoryId: Number(params?.categoryId), name });
+      updateCategory({ categoryId, name });
       return;
     }
 
@@ -83,11 +93,11 @@ const CategoryForm = () => {
   };
 
   const handleDeleteCategory = () => {
-    deleteCategory(Number(params?.categoryId));
+    deleteCategory(categoryId);
   };
 
   const handleUndeleteCategory = () => {
-    undeleteCategory(Number(params?.categoryId));
+    undeleteCategory(categoryId);
   };
 
   return (

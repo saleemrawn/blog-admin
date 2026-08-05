@@ -46,11 +46,7 @@ const useGetCategoryById = (categoryId) => {
     }
   };
 
-  useEffect(() => {
-    getCategoryById(categoryId);
-  }, []);
-
-  return { category, isLoading, error };
+  return { getCategoryById, category, isLoading, error };
 };
 
 const useCreateCategory = () => {
