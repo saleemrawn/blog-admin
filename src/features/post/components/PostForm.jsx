@@ -108,7 +108,7 @@ const PostForm = () => {
       updatePost({
         postId,
         title,
-        content,
+        content: editorRef.current?.getContent(),
         categories: selectedCategories,
       });
       return;
