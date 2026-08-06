@@ -198,7 +198,10 @@ const PostForm = () => {
                   <Editor
                     tinymceScriptSrc="/tinymce/tinymce.min.js"
                     licenseKey="gpl"
-                    onInit={(evt, editor) => (editorRef.current = editor)}
+                    onInit={(evt, editor) => {
+                      editorRef.current = editor;
+                      editor.setContent(content);
+                    }}
                     init={{
                       plugins:
                         "anchor autolink charmap codesample emoticons link lists searchreplace table visualblocks wordcount",
