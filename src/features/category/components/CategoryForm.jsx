@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useParams, useOutletContext } from "react-router";
 import {
   useGetCategoryById,
   useCreateCategory,
@@ -19,6 +19,7 @@ import {
 import { Form } from "radix-ui";
 
 const CategoryForm = () => {
+  const appName = useOutletContext();
   const params = useParams();
   const categoryId = Number(params.categoryId);
 
@@ -101,103 +102,107 @@ const CategoryForm = () => {
   };
 
   return (
-    <Box height={"100%"} p={"8"} className="PageBox">
-      <Heading size={"7"} mb={"4"} className="Heading">
-        {isEdit ? "Edit" : "Create"} Category
-      </Heading>
+    <>
+      <title>{`${isEdit ? "Edit" : "Create"} Category | ${appName}`}</title>
 
-      {hasValidationErrors ? (
-        <Flex direction={"column"} gap={"3"} mt={"6"} mb={"4"}>
-          {formValidationErrors.map((err) => {
-            return (
-              <Callout.Root color="red" key={err.msg}>
-                <Callout.Text>{err.msg}</Callout.Text>
-              </Callout.Root>
-            );
-          })}
-        </Flex>
-      ) : null}
+      <Box height={"100%"} p={"8"} className="PageBox">
+        <Heading size={"7"} mb={"4"} className="Heading">
+          {isEdit ? "Edit" : "Create"} Category
+        </Heading>
 
-      <Skeleton loading={isLoading}>
-        <Form.Root
-          onSubmit={(event) => {
-            event.preventDefault();
-            handleSubmit();
-          }}
-          className="FormRoot"
-        >
-          <Flex direction={"column"} gap={"6"} mb={"6"}>
-            <Form.Field
-              className="FormField"
-              name="title"
-              serverInvalid={hasValidationErrors}
-            >
-              <Flex direction={"column"} gap={"2"}>
-                <Form.Label className="FormLabel">Name</Form.Label>
-
-                <Form.Control asChild>
-                  <input
-                    className="Input"
-                    type="name"
-                    value={name}
-                    onChange={(event) => setName(event.target.value)}
-                    required
-                  />
-                </Form.Control>
-
-                <Form.Message className="FormMessage" match="valueMissing">
-                  Required
-                </Form.Message>
-              </Flex>
-            </Form.Field>
+        {hasValidationErrors ? (
+          <Flex direction={"column"} gap={"3"} mt={"6"} mb={"4"}>
+            {formValidationErrors.map((err) => {
+              return (
+                <Callout.Root color="red" key={err.msg}>
+                  <Callout.Text>{err.msg}</Callout.Text>
+                </Callout.Root>
+              );
+            })}
           </Flex>
+        ) : null}
 
-          <Flex justify={"between"}>
-            <Button
-              variant={"soft"}
-              color={"gray"}
-              size={"3"}
-              radius={"full"}
-              asChild
-            >
-              <Link to={"/categories"}>Cancel</Link>
-            </Button>
+        <Skeleton loading={isLoading}>
+          <Form.Root
+            onSubmit={(event) => {
+              event.preventDefault();
+              handleSubmit();
+            }}
+            className="FormRoot"
+          >
+            <Flex direction={"column"} gap={"6"} mb={"6"}>
+              <Form.Field
+                className="FormField"
+                name="title"
+                serverInvalid={hasValidationErrors}
+              >
+                <Flex direction={"column"} gap={"2"}>
+                  <Form.Label className="FormLabel">Name</Form.Label>
 
-            <Flex gap={"2"}>
-              <Form.Submit asChild>
-                <Button size={"3"} radius={"full"}>
-                  Save & Publish
-                </Button>
-              </Form.Submit>
+                  <Form.Control asChild>
+                    <input
+                      className="Input"
+                      type="name"
+                      value={name}
+                      onChange={(event) => setName(event.target.value)}
+                      required
+                    />
+                  </Form.Control>
 
-              {isEdit && category?.deletedAt === null ? (
-                <ConfirmDialog
-                  title={"Delete"}
-                  description={"Are you sure you want to delete?"}
-                  triggerText={"Delete"}
-                  isTriggerButton={true}
-                  triggerButtonSize={"3"}
-                  triggerButtonColour={"crimson"}
-                  onClick={handleDeleteCategory}
-                />
-              ) : null}
-
-              {isEdit && category?.deletedAt !== null ? (
-                <Button
-                  variant={"soft"}
-                  color={"crimson"}
-                  size={"3"}
-                  radius={"full"}
-                  onClick={handleUndeleteCategory}
-                >
-                  Undelete
-                </Button>
-              ) : null}
+                  <Form.Message className="FormMessage" match="valueMissing">
+                    Required
+                  </Form.Message>
+                </Flex>
+              </Form.Field>
             </Flex>
-          </Flex>
-        </Form.Root>
-      </Skeleton>
-    </Box>
+
+            <Flex justify={"between"}>
+              <Button
+                variant={"soft"}
+                color={"gray"}
+                size={"3"}
+                radius={"full"}
+                asChild
+              >
+                <Link to={"/categories"}>Cancel</Link>
+              </Button>
+
+              <Flex gap={"2"}>
+                <Form.Submit asChild>
+                  <Button size={"3"} radius={"full"}>
+                    Save & Publish
+                  </Button>
+                </Form.Submit>
+
+                {isEdit && category?.deletedAt === null ? (
+                  <ConfirmDialog
+                    title={"Delete"}
+                    description={"Are you sure you want to delete?"}
+                    triggerText={"Delete"}
+                    isTriggerButton={true}
+                    triggerButtonSize={"3"}
+                    triggerButtonColour={"crimson"}
+                    onClick={handleDeleteCategory}
+                  />
+                ) : null}
+
+                {isEdit && category?.deletedAt !== null ? (
+                  <Button
+                    variant={"soft"}
+                    color={"crimson"}
+                    size={"3"}
+                    radius={"full"}
+                    onClick={handleUndeleteCategory}
+                  >
+                    Undelete
+                  </Button>
+                ) : null}
+              </Flex>
+            </Flex>
+          </Form.Root>
+        </Skeleton>
+      </Box>
+    </>
   );
 };
 

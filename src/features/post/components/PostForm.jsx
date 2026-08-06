@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useParams, useOutletContext } from "react-router";
 import { useAuthContext } from "../../auth";
 import {
   useGetPostById,
@@ -24,6 +24,7 @@ import {
 import { Form } from "radix-ui";
 
 const PostForm = () => {
+  const appName = useOutletContext();
   const { user } = useAuthContext();
 
   const {
@@ -131,160 +132,164 @@ const PostForm = () => {
   };
 
   return (
-    <Box height={"100%"} p={"8"} className="PageBox">
-      <Skeleton loading={isLoading}>
-        <Heading size={"7"} mb={"4"} className="Heading">
-          {post ? "Edit" : "Create"} Post
-        </Heading>
+    <>
+      <title>{`${isEdit ? "Edit" : "Create"} Post | ${appName}`}</title>
 
-        {hasValidationErrors ? (
-          <Flex direction={"column"} gap={"3"} mt={"6"} mb={"4"}>
-            {formValidationErrors.map((err) => {
-              return (
-                <Callout.Root color="red" key={err.msg}>
-                  <Callout.Text>{err.msg}</Callout.Text>
-                </Callout.Root>
-              );
-            })}
-          </Flex>
-        ) : null}
+      <Box height={"100%"} p={"8"} className="PageBox">
+        <Skeleton loading={isLoading}>
+          <Heading size={"7"} mb={"4"} className="Heading">
+            {post ? "Edit" : "Create"} Post
+          </Heading>
 
-        <Form.Root
-          onSubmit={(event) => {
-            event.preventDefault();
-            handleSubmit();
-          }}
-          className="FormRoot"
-        >
-          <Flex direction={"column"} gap={"6"} mb={"6"}>
-            <Form.Field
-              className="FormField"
-              name="title"
-              serverInvalid={hasValidationErrors}
-            >
-              <Flex direction={"column"} gap={"2"}>
-                <Form.Label className="FormLabel">Title</Form.Label>
-                <Form.Message className="FormMessage" match="valueMissing">
-                  Please enter a title
-                </Form.Message>
+          {hasValidationErrors ? (
+            <Flex direction={"column"} gap={"3"} mt={"6"} mb={"4"}>
+              {formValidationErrors.map((err) => {
+                return (
+                  <Callout.Root color="red" key={err.msg}>
+                    <Callout.Text>{err.msg}</Callout.Text>
+                  </Callout.Root>
+                );
+              })}
+            </Flex>
+          ) : null}
 
-                <Form.Control asChild>
-                  <input
-                    className="Input"
-                    type="title"
-                    value={title}
-                    onChange={(event) => setTitle(event.target.value)}
-                    required
-                  />
-                </Form.Control>
-              </Flex>
-            </Form.Field>
-
-            <Form.Field
-              className="FormField"
-              name="content"
-              serverInvalid={hasValidationErrors}
-            >
-              <Flex direction={"column"} gap={"2"}>
-                <Form.Label className="FormLabel">Content</Form.Label>
-                <Form.Message className="FormMessage" match="valueMissing">
-                  Please enter blog content
-                </Form.Message>
-
-                <Editor
-                  tinymceScriptSrc="/tinymce/tinymce.min.js"
-                  licenseKey="gpl"
-                  onInit={(evt, editor) => (editorRef.current = editor)}
-                  init={{
-                    plugins:
-                      "anchor autolink charmap codesample emoticons link lists searchreplace table visualblocks wordcount",
-                    toolbar:
-                      "undo redo | blocks fontsize | bold italic underline strikethrough | link table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat",
-                  }}
-                  initialValue={content}
-                  required
-                />
-              </Flex>
-            </Form.Field>
-
+          <Form.Root
+            onSubmit={(event) => {
+              event.preventDefault();
+              handleSubmit();
+            }}
+            className="FormRoot"
+          >
             <Flex direction={"column"} gap={"6"} mb={"6"}>
-              <Form.Field className="FormField" name="category">
+              <Form.Field
+                className="FormField"
+                name="title"
+                serverInvalid={hasValidationErrors}
+              >
                 <Flex direction={"column"} gap={"2"}>
-                  <Form.Label className="FormLabel">Categories</Form.Label>
+                  <Form.Label className="FormLabel">Title</Form.Label>
                   <Form.Message className="FormMessage" match="valueMissing">
-                    Please select a category
+                    Please enter a title
                   </Form.Message>
 
-                  <CheckboxCards.Root
-                    columns={{ initial: "1", sm: "5" }}
-                    value={selectedCategories}
-                    onValueChange={setSelectedCategories}
-                  >
-                    {categories.map((category) => {
-                      if (category?.deletedAt === null) {
-                        return (
-                          <CheckboxCards.Item
-                            key={category.id}
-                            value={category.id}
-                          >
-                            <Text>{category.name}</Text>
-                          </CheckboxCards.Item>
-                        );
-                      }
-                    })}
-                  </CheckboxCards.Root>
+                  <Form.Control asChild>
+                    <input
+                      className="Input"
+                      type="title"
+                      value={title}
+                      onChange={(event) => setTitle(event.target.value)}
+                      required
+                    />
+                  </Form.Control>
                 </Flex>
               </Form.Field>
+
+              <Form.Field
+                className="FormField"
+                name="content"
+                serverInvalid={hasValidationErrors}
+              >
+                <Flex direction={"column"} gap={"2"}>
+                  <Form.Label className="FormLabel">Content</Form.Label>
+                  <Form.Message className="FormMessage" match="valueMissing">
+                    Please enter blog content
+                  </Form.Message>
+
+                  <Editor
+                    tinymceScriptSrc="/tinymce/tinymce.min.js"
+                    licenseKey="gpl"
+                    onInit={(evt, editor) => (editorRef.current = editor)}
+                    init={{
+                      plugins:
+                        "anchor autolink charmap codesample emoticons link lists searchreplace table visualblocks wordcount",
+                      toolbar:
+                        "undo redo | blocks fontsize | bold italic underline strikethrough | link table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat",
+                    }}
+                    initialValue={content}
+                    required
+                  />
+                </Flex>
+              </Form.Field>
+
+              <Flex direction={"column"} gap={"6"} mb={"6"}>
+                <Form.Field className="FormField" name="category">
+                  <Flex direction={"column"} gap={"2"}>
+                    <Form.Label className="FormLabel">Categories</Form.Label>
+                    <Form.Message className="FormMessage" match="valueMissing">
+                      Please select a category
+                    </Form.Message>
+
+                    <CheckboxCards.Root
+                      columns={{ initial: "1", sm: "5" }}
+                      value={selectedCategories}
+                      onValueChange={setSelectedCategories}
+                    >
+                      {categories.map((category) => {
+                        if (category?.deletedAt === null) {
+                          return (
+                            <CheckboxCards.Item
+                              key={category.id}
+                              value={category.id}
+                            >
+                              <Text>{category.name}</Text>
+                            </CheckboxCards.Item>
+                          );
+                        }
+                      })}
+                    </CheckboxCards.Root>
+                  </Flex>
+                </Form.Field>
+              </Flex>
             </Flex>
-          </Flex>
 
-          <Flex justify={"between"}>
-            <Button
-              variant={"soft"}
-              color={"gray"}
-              size={"3"}
-              radius={"full"}
-              asChild
-            >
-              <Link to={"/posts"}>Cancel</Link>
-            </Button>
+            <Flex justify={"between"}>
+              <Button
+                variant={"soft"}
+                color={"gray"}
+                size={"3"}
+                radius={"full"}
+                asChild
+              >
+                <Link to={"/posts"}>Cancel</Link>
+              </Button>
 
-            <Flex gap={"2"}>
-              <Form.Submit asChild>
-                <Button size={"3"} radius={"full"}>
-                  Save & Publish
-                </Button>
-              </Form.Submit>
+              <Flex gap={"2"}>
+                <Form.Submit asChild>
+                  <Button size={"3"} radius={"full"}>
+                    Save & Publish
+                  </Button>
+                </Form.Submit>
 
-              {isEdit && post?.deletedAt === null ? (
-                <ConfirmDialog
-                  title={"Delete"}
-                  description={"Are you sure you want to delete the post?"}
-                  triggerText={"Delete"}
-                  isTriggerButton={true}
-                  triggerButtonSize={"3"}
-                  triggerButtonColour={"crimson"}
-                  onClick={handleDelete}
-                />
-              ) : null}
+                {isEdit && post?.deletedAt === null ? (
+                  <ConfirmDialog
+                    title={"Delete"}
+                    description={"Are you sure you want to delete the post?"}
+                    triggerText={"Delete"}
+                    isTriggerButton={true}
+                    triggerButtonSize={"3"}
+                    triggerButtonColour={"crimson"}
+                    onClick={handleDelete}
+                  />
+                ) : null}
 
-              {isEdit && post?.deletedAt !== null ? (
-                <Button
-                  type={"button"}
-                  variant={"soft"}
-                  color={"gray"}
-                  size={"3"}
-                  radius={"full"}
-                  onClick={handleUndelete}
-                >
-                  Undelete
-                </Button>
-              ) : null}
+                {isEdit && post?.deletedAt !== null ? (
+                  <Button
+                    type={"button"}
+                    variant={"soft"}
+                    color={"gray"}
+                    size={"3"}
+                    radius={"full"}
+                    onClick={handleUndelete}
+                  >
+                    Undelete
+                  </Button>
+                ) : null}
+              </Flex>
             </Flex>
-          </Flex>
-        </Form.Root>
-      </Skeleton>
-    </Box>
+          </Form.Root>
+        </Skeleton>
+      </Box>
+    </>
   );
 };
 

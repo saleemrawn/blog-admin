@@ -1,9 +1,12 @@
+import { useOutletContext } from "react-router";
 import { useGetAllComments } from "../";
 import { useDeleteComment, useUndeleteComment } from "../../comment";
 import { CommentList } from "../";
 import { Box, Container, Heading, Skeleton } from "@radix-ui/themes";
 
 const ManageComments = () => {
+  const appName = useOutletContext();
+
   const {
     comments,
     isLoading: isCommentsLoading,
@@ -38,6 +41,8 @@ const ManageComments = () => {
 
   return (
     <>
+      <title>{`Comments | ${appName}`}</title>
+
       <Box height={"100%"} p={"8"} className="PageBox">
         <Heading size={"7"} mb={"4"} className="Heading">
           Manage Comments

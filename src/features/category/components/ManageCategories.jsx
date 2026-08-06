@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, useOutletContext } from "react-router";
 import { CategoryList } from "./CategoryList";
 import { useGetCategories } from "../";
 import {
@@ -11,10 +11,13 @@ import {
 } from "@radix-ui/themes";
 
 const ManageCategories = () => {
+  const appName = useOutletContext();
   const { categories, isLoading, error } = useGetCategories();
 
   return (
     <>
+      <title>{`Categories | ${appName}`}</title>
+
       <Box height={"100%"} p={"8"} className="PageBox">
         <Flex justify={"between"}>
           <Heading size={"7"} mb={"4"} className="Heading">

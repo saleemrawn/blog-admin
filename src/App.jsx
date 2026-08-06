@@ -5,6 +5,8 @@ import { Toaster } from "react-hot-toast";
 import { Sidebar } from "./components";
 
 function App() {
+  const appName = "The Blog Admin";
+
   return (
     <>
       <Box height={"100%"} pt={"4"}>
@@ -24,7 +26,7 @@ function App() {
               <Box gridArea={"body"}>
                 <Toaster toastOptions={{ duration: 2000 }} />
                 <main>
-                  <Outlet />
+                  <Outlet context={appName} />
                 </main>
               </Box>
             </Grid>
