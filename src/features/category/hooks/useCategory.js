@@ -63,7 +63,6 @@ const useCreateCategory = () => {
       navigate("/categories");
       toast.success("Category created successfully");
     } catch (err) {
-      toast.error(`${err.response?.data?.message} (${err.response?.status})`);
       setError(err.response);
     } finally {
       setIsLoading(false);
@@ -87,7 +86,6 @@ const useUpdateCategory = () => {
       navigate("/categories");
       toast.success("Category updated successfully");
     } catch (err) {
-      toast.error(`${err.response?.data?.message} (${err.response?.status})`);
       setError(err.response);
     } finally {
       setIsLoading(false);
