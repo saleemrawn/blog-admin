@@ -18,6 +18,7 @@ import { ErrorBoundary } from "react-error-boundary";
 import { ErrorFallback } from "./components/ErrorFallback.jsx";
 import App from "./App.jsx";
 import "@radix-ui/themes/styles.css";
+import "./index.css";
 
 const router = createBrowserRouter([
   {

@@ -1,3 +1,84 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  font-size: 16px;
+  background-color: var(--sage-3);
+}
+
+button:hover {
+  cursor: pointer;
+}
+
+.Heading {
+  font-weight: 300;
+}
+
+.Input {
+  padding: 0.25rem 0.5rem;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.NavLink {
+  color: var(--gray-12);
+  font-weight: 500;
+}
+
+.SeparatorRoot {
+  background-color: var(--gray-12);
+}
+
+.SeparatorRoot[data-orientation="horizontal"] {
+  height: 0.0625rem;
+  width: 100%;
+}
+.SeparatorRoot[data-orientation="vertical"] {
+  height: 100%;
+  width: 0.0625rem;
+}
+
+.AlertDialogTitle {
+  font-weight: 300;
+  font-size: 1.5rem;
+}
+
+.AlertDialogContent {
+  max-width: 28.125rem;
+  border-radius: 1.5rem;
+  padding: 2rem;
+}
+
+.PageBox {
+  background-color: var(--gray-1);
+  border-top-left-radius: 2.5rem;
+  border-bottom-left-radius: 2.5rem;
+}
+
+.Input {
+  border-radius: 6.25rem;
+  border: 0.0625rem solid var(--gray-12);
+  padding: 0.5rem 0.75rem;
+}
+
+.Input:disabled {
+  background-color: var(--gray-5);
+  border-color: var(--gray-10);
+}
+
+.PopoverTriggerLink:hover {
+  cursor: pointer;
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in oklab, var(--accent-a5), var(--gray-a6));
+}
+
 .radix-themes {
   --default-font-family: "Google Sans Flex", sans-serif;
 }
