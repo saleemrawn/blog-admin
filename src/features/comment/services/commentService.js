@@ -16,7 +16,9 @@ const deleteComment = async ({ postId, commentId }) => {
 };
 
 const undeleteComment = async ({ postId, commentId }) => {
-  const res = await api.patch(`/posts/${postId}/comments/${commentId}`);
+  const res = await api.patch(`/posts/${postId}/comments/${commentId}`, {
+    operation: "undelete",
+  });
   return res.data;
 };
 
