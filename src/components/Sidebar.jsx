@@ -13,14 +13,14 @@ import { Separator } from "radix-ui";
 import { useAuthContext, useLogout } from "../features/auth/";
 import { ConfirmDialog } from "./";
 
-const Sidebar = () => {
+const Sidebar = ({ appName }) => {
   const { logout } = useLogout();
 
   return (
     <>
       <Flex direction={"column"} gap={"4"} px={"6"}>
         <RadixLink size={"6"} className="NavLink" asChild>
-          <Link to={"/"}>The Blog Admin</Link>
+          <Link to={"/"}>{appName}</Link>
         </RadixLink>
 
         <nav>

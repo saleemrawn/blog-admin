@@ -20,7 +20,7 @@ function App() {
           <Box gridArea={"content"}>
             <Grid columns={"auto 1fr"} rows={"1fr"} areas={`"sidebar body"`}>
               <Box gridArea={"sidebar"}>
-                <Sidebar />
+                <Sidebar appName={appName} />
               </Box>
 
               <Box gridArea={"body"}>
