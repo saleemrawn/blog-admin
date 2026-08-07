@@ -17,9 +17,7 @@ const LoginForm = () => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const { isLoggedIn } = useAuthContext();
-  const { login, isLoading, error, resetError } = useLogin();
-
-  const serverError = error?.data?.message;
+  const { login, isLoading, error: serverError, resetError } = useLogin();
   const hasServerError = Boolean(serverError);
 
   return (
@@ -127,7 +125,7 @@ const LoginForm = () => {
                         forceMatch={hasServerError}
                       >
                         <Text color={"red"} weight={"bold"} size={"2"}>
-                          {serverError}
+                          {serverError?.message}
                         </Text>
                       </Form.Message>
                     )}
