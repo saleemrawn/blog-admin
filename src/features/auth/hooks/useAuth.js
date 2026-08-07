@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { useAuthContext } from "../";
+import { getErrorDetails } from "../../../httpErrors";
 import * as authService from "../services/authService";
 import toast from "react-hot-toast";
 
@@ -21,7 +22,11 @@ const useLogin = () => {
       navigate("/", { replace: true });
       toast.success("Login successful");
     } catch (err) {
-      setError(err.response);
+      const errDetails = getErrorDetails(err);
+      setError(errDetails);
+      toast.error(
+        `${errDetails?.message} ${errDetails?.code ? `(${errDetails?.code})` : ""}`,
+      );
     } finally {
       setIsLoading(false);
     }
@@ -49,7 +54,11 @@ const useLogout = () => {
       navigate("/login", { replace: true });
       toast.success("Logout successful");
     } catch (err) {
-      setError(err);
+      const errDetails = getErrorDetails(err);
+      setError(errDetails);
+      toast.error(
+        `${errDetails?.message} ${errDetails?.code ? `(${errDetails?.code})` : ""}`,
+      );
     } finally {
       setIsLoading(false);
     }
