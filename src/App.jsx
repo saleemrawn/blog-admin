@@ -33,7 +33,7 @@ function App() {
           </Box>
 
           <Box gridArea={"footer"}>
-            <Footer />
+            <Footer appName={appName} />
           </Box>
         </Grid>
       </Box>
