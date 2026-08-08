@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import toast from "react-hot-toast";
 import * as postService from "../services/postService";
+import { getErrorDetails } from "../../../httpErrors";
 
 const useGetPosts = () => {
   const [posts, setPosts] = useState([]);
@@ -15,7 +16,11 @@ const useGetPosts = () => {
       const posts = await postService.getPosts();
       setPosts(posts.data);
     } catch (err) {
-      setError(err.response);
+      const errDetails = getErrorDetails(err);
+      setError(errDetails);
+      toast.error(
+        `${errDetails?.message} ${errDetails?.code ? `(${errDetails?.code})` : ""}`,
+      );
     } finally {
       setIsLoading(false);
     }
@@ -40,7 +45,8 @@ const useGetPostById = () => {
       const post = await postService.getPostById(postId);
       setPost(post.data);
     } catch (err) {
-      setError(err.response);
+      const errDetails = getErrorDetails(err);
+      setError(errDetails);
     } finally {
       setIsLoading(false);
     }
@@ -67,7 +73,11 @@ const useCreatePost = () => {
       navigate("/posts");
       toast.success("Post created Successful");
     } catch (err) {
-      setError(err.response);
+      const errDetails = getErrorDetails(err);
+      setError(errDetails);
+      toast.error(
+        `${errDetails?.message} ${errDetails?.code ? `(${errDetails?.code})` : ""}`,
+      );
     } finally {
       setIsLoading(false);
     }
@@ -94,7 +104,11 @@ const useUpdatePost = () => {
       navigate("/posts");
       toast.success("Post updated successfully");
     } catch (err) {
-      setError(err.response);
+      const errDetails = getErrorDetails(err);
+      setError(errDetails);
+      toast.error(
+        `${errDetails?.message} ${errDetails?.code ? `(${errDetails?.code})` : ""}`,
+      );
     } finally {
       setIsLoading(false);
     }
@@ -116,7 +130,11 @@ const useDeletePost = () => {
       navigate("/posts");
       toast.success("Post deleted successfully");
     } catch (err) {
-      setError(err.response);
+      const errDetails = getErrorDetails(err);
+      setError(errDetails);
+      toast.error(
+        `${errDetails?.message} ${errDetails?.code ? `(${errDetails?.code})` : ""}`,
+      );
     } finally {
       setIsLoading(false);
     }
@@ -138,7 +156,11 @@ const useUndeletePost = () => {
       navigate("/posts");
       toast.success("Post undeleted successfully");
     } catch (err) {
-      setError(err.response);
+      const errDetails = getErrorDetails(err);
+      setError(errDetails);
+      toast.error(
+        `${errDetails?.message} ${errDetails?.code ? `(${errDetails?.code})` : ""}`,
+      );
     } finally {
       setIsLoading(false);
     }
