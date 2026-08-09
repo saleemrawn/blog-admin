@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
+import { getErrorDetails } from "../../../httpErrors";
 import * as categoryService from "../services/categoryService";
 import toast from "react-hot-toast";
 
@@ -15,7 +16,11 @@ const useGetCategories = () => {
       const categories = await categoryService.getCategories();
       setCategories(categories.data);
     } catch (err) {
-      setError(err.response);
+      const errDetails = getErrorDetails(err);
+      setError(errDetails);
+      toast.error(
+        `${errDetails?.message} ${errDetails?.code ? `(${errDetails?.code})` : ""}`,
+      );
     } finally {
       setIsLoading(false);
     }
@@ -40,7 +45,8 @@ const useGetCategoryById = (categoryId) => {
       const category = await categoryService.getCategoryById(categoryId);
       setCategory(category.data);
     } catch (err) {
-      setError(err.response);
+      const errDetails = getErrorDetails(err);
+      setError(errDetails);
     } finally {
       setIsLoading(false);
     }
@@ -63,7 +69,11 @@ const useCreateCategory = () => {
       navigate("/categories");
       toast.success("Category created successfully");
     } catch (err) {
-      setError(err.response);
+      const errDetails = getErrorDetails(err);
+      setError(errDetails);
+      toast.error(
+        `${errDetails?.message} ${errDetails?.code ? `(${errDetails?.code})` : ""}`,
+      );
     } finally {
       setIsLoading(false);
     }
@@ -86,7 +96,11 @@ const useUpdateCategory = () => {
       navigate("/categories");
       toast.success("Category updated successfully");
     } catch (err) {
-      setError(err.response);
+      const errDetails = getErrorDetails(err);
+      setError(errDetails);
+      toast.error(
+        `${errDetails?.message} ${errDetails?.code ? `(${errDetails?.code})` : ""}`,
+      );
     } finally {
       setIsLoading(false);
     }
@@ -109,7 +123,11 @@ const useDeleteCategory = () => {
       navigate("/categories");
       toast.success("Category deleted successfully");
     } catch (err) {
-      setError(err.response);
+      const errDetails = getErrorDetails(err);
+      setError(errDetails);
+      toast.error(
+        `${errDetails?.message} ${errDetails?.code ? `(${errDetails?.code})` : ""}`,
+      );
     } finally {
       setIsLoading(false);
     }
@@ -132,7 +150,11 @@ const useUndeleteCategory = () => {
       navigate("/categories");
       toast.success("Category undeleted successfully");
     } catch (err) {
-      setError(err.response);
+      const errDetails = getErrorDetails(err);
+      setError(errDetails);
+      toast.error(
+        `${errDetails?.message} ${errDetails?.code ? `(${errDetails?.code})` : ""}`,
+      );
     } finally {
       setIsLoading(false);
     }

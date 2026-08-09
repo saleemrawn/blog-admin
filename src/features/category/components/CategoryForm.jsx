@@ -57,13 +57,10 @@ const CategoryForm = () => {
   const [name, setName] = useState("");
   const [isEdit, setIsEdit] = useState(false);
 
-  const serverErrors =
-    getCategoryError || deleteCategoryError || undeleteCategoryError;
-
-  if (serverErrors) throw serverErrors;
+  if (getCategoryError) throw getCategoryError;
 
   const formValidationErrors =
-    createCategoryError?.data?.errors || updateCategoryError?.data?.errors;
+    createCategoryError?.errors || updateCategoryError?.errors;
 
   const hasValidationErrors = Boolean(formValidationErrors);
 
