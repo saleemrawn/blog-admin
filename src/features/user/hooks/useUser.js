@@ -1,6 +1,7 @@
 import * as userService from "../services/userService";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
+import { getErrorDetails } from "../../../httpErrors";
 import toast from "react-hot-toast";
 
 const useGetUsers = () => {
@@ -15,7 +16,11 @@ const useGetUsers = () => {
       const users = await userService.getUsers();
       setUsers(users.data);
     } catch (err) {
-      setError(err.response);
+      const errDetails = getErrorDetails(err);
+      setError(errDetails);
+      toast.error(
+        `${errDetails?.message} ${errDetails?.code ? `(${errDetails?.code})` : ""}`,
+      );
     } finally {
       setIsLoading(false);
     }
@@ -40,7 +45,8 @@ const useGetUser = (userId) => {
       const user = await userService.getUserById(userId);
       setUser(user.data);
     } catch (err) {
-      setError(err.response);
+      const errDetails = getErrorDetails(err);
+      setError(errDetails);
     } finally {
       setIsLoading(false);
     }
@@ -71,7 +77,11 @@ const useUpdateUser = () => {
       navigate("/users");
       toast.success("User updated successfully");
     } catch (err) {
-      setError(err.response);
+      const errDetails = getErrorDetails(err);
+      setError(errDetails);
+      toast.error(
+        `${errDetails?.message} ${errDetails?.code ? `(${errDetails?.code})` : ""}`,
+      );
     } finally {
       setIsLoading(false);
     }
@@ -93,7 +103,11 @@ const useDeleteUser = () => {
       navigate("/users");
       toast.success("User deleted successfully");
     } catch (err) {
-      setError(err.response);
+      const errDetails = getErrorDetails(err);
+      setError(errDetails);
+      toast.error(
+        `${errDetails?.message} ${errDetails?.code ? `(${errDetails?.code})` : ""}`,
+      );
     } finally {
       setIsLoading(false);
     }
@@ -115,7 +129,11 @@ const useUndeleteUser = () => {
       navigate("/users");
       toast.success("User undeleted successfully");
     } catch (err) {
-      setError(err.response);
+      const errDetails = getErrorDetails(err);
+      setError(errDetails);
+      toast.error(
+        `${errDetails?.message} ${errDetails?.code ? `(${errDetails?.code})` : ""}`,
+      );
     } finally {
       setIsLoading(false);
     }
