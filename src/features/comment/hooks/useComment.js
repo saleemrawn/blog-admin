@@ -1,5 +1,6 @@
 import * as commentService from "../services/commentService";
 import { useEffect, useState } from "react";
+import { getErrorDetails } from "../../../httpErrors";
 import toast from "react-hot-toast";
 
 const useGetAllComments = () => {
@@ -14,7 +15,11 @@ const useGetAllComments = () => {
       const comments = await commentService.getAllComments();
       setComments(comments.data);
     } catch (err) {
-      setError(err);
+      const errDetails = getErrorDetails(err);
+      setError(errDetails);
+      toast.error(
+        `${errDetails?.message} ${errDetails?.code ? `(${errDetails?.code})` : ""}`,
+      );
     } finally {
       setIsLoading(false);
     }
@@ -39,7 +44,8 @@ const useGetCommentsCount = (postId) => {
       const count = await commentService.getCommentsCount(postId);
       setCount(count.data);
     } catch (err) {
-      setError(err);
+      const errDetails = getErrorDetails(err);
+      setError(errDetails);
     } finally {
       setIsLoading(false);
     }
@@ -64,7 +70,11 @@ const useDeleteComment = () => {
       await commentService.deleteComment({ postId, commentId });
       toast.success("Comment deleted successfully");
     } catch (err) {
-      setError(err.response);
+      const errDetails = getErrorDetails(err);
+      setError(errDetails);
+      toast.error(
+        `${errDetails?.message} ${errDetails?.code ? `(${errDetails?.code})` : ""}`,
+      );
     } finally {
       setIsLoading(false);
     }
@@ -85,7 +95,11 @@ const useUndeleteComment = () => {
       await commentService.undeleteComment({ postId, commentId });
       toast.success("Comment undeleted successfully");
     } catch (err) {
-      setError(err.response);
+      const errDetails = getErrorDetails(err);
+      setError(errDetails);
+      toast.error(
+        `${errDetails?.message} ${errDetails?.code ? `(${errDetails?.code})` : ""}`,
+      );
     } finally {
       setIsLoading(false);
     }
