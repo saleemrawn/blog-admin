@@ -6,7 +6,7 @@ const ErrorFallback = ({ error }) => {
       <Container align={"center"} mt={"6"}>
         <Flex direction={"column"} align={"center"} gap={"2"}>
           <Heading>
-            {error?.status} - {error?.data?.message}
+            {error?.code} - {error?.message}
           </Heading>
         </Flex>
       </Container>
