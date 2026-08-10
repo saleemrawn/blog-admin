@@ -17,8 +17,9 @@ const useLogin = () => {
     setError(null);
 
     try {
-      const user = await authService.login({ username, password });
-      setAuth(user);
+      await authService.login({ username, password });
+      const res = await authService.status();
+      setAuth(res?.data?.user);
       navigate("/", { replace: true });
       toast.success("Login successful");
     } catch (err) {
